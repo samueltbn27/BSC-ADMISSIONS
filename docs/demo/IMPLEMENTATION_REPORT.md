@@ -11,7 +11,7 @@ Remote BSC-ADMISSIONS saat audit:
 - `PM-backend-fadlan`: `6a315f1cbe4342dee25a3f7a12dac1e91493df1f`.
 - `frontend-dev-hafizd`: `4b514fedfc49c39aedad006a4974e7ed7013c135`.
 
-[PR #1](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/1) berstatus **Merged**, 6 November 2026, merge `233df9b`. Tidak menganggap branch backend/frontend sudah merged ke remote main: kedua branch itu diintegrasikan hanya pada branch lokal `feature/demo-v1-uts`. Backend masuk fast-forward; dokumentasi frontend masuk melalui merge lokal `b2a9245` tanpa konflik. Tidak ada force push/push/merge Demo V1 ke main.
+[PR #1](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/1) berstatus **Merged**, 6 November 2026, merge `233df9b`. Tidak menganggap branch backend/frontend sudah merged ke remote main: kedua branch itu diintegrasikan ke `feature/demo-v1-uts`. Backend masuk fast-forward; dokumentasi frontend masuk melalui merge lokal `b2a9245` tanpa konflik. Per 2 Desember 2026 branch Demo V1 tersedia di remote, belum memiliki Pull Request baru, dan belum digabung ke main.
 
 Audit mencakup daftar file seluruh branch, log Git, README, API/kontrak integrasi, schema/migration, bootstrap privilege, seed, dictionary, route backend, session/auth, file upload, halaman frontend dan suite tes existing. Database aktual memakai `users.role_code` → `roles.code`; tidak ada role_id, NIK/NISN atau sekolah asal. Form mengikuti schema aktual tanpa kolom duplikat.
 

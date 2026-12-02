@@ -41,3 +41,19 @@ sebelum dijalankan terhadap database tersedia.
 4. Promosikan admin (DBA) lalu buat panitia via `/admin/petugas`.
 5. Panitia: verifikasi dokumen, transisi status.
 6. Admin: tetapkan & publikasikan hasil; siswa melihat hasil di `/siswa/hasil`.
+# Testing Report — continuation audit (2 December 2026)
+
+The continuation audit ran the following checks against `feature/demo-v1-uts` at `240df99`:
+
+| Check | Result | Evidence |
+|---|---|---|
+| Python tooling tests | PASS | `python3 -m unittest discover -s tests -p 'test_*.py' -v`: 3/3 |
+| Backend dependency install/audit | PASS | `npm ci`; npm audit reported 0 vulnerabilities |
+| Frontend dependency install/audit | PASS | `npm ci`; npm audit reported 0 vulnerabilities |
+| Backend unit/HTTP suite | PASS | `npm test`: 25 passed, 2 skipped in 4 files |
+| Backend production build | PASS | `npm run build` |
+| Frontend production build | PASS | `npm run build`; non-blocking bundle-size/Zod warnings |
+| PostgreSQL integration suite | NOT RUN | No PostgreSQL demo cluster configured in this new checkout |
+| Browser E2E/screenshot capture | NOT RUN | No browser E2E harness configured for this continuation |
+
+The skipped backend tests are the opt-in database integration tests. These results do not certify the complete applicant-to-committee flow; see [Requirements Traceability](../REQUIREMENTS_TRACEABILITY.md) for per-requirement evidence and gaps.
