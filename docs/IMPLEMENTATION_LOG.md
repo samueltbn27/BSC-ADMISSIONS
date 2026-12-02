@@ -1,5 +1,15 @@
 # Implementation Log
 
+## 2 December 2026 — UTS 2 security sprint
+
+- Fetch memverifikasi PR #2 OPEN/belum merged, main `233df9b`, Demo V1 `4bd52aa`. Branch `feature/uts2-security` dibuat dari Demo V1 untuk stacked review; tidak ada merge/force push.
+- Migration 004 additive menambah explicit external identity links dan append-only security events; migration 001–003 dipertahankan. Policy terpusat melengkapi fungsi SQL existing dengan atribut owner/status.
+- Keycloak 26.4.7 lokal nyata, OAuth code+PKCE/OIDC via openid-client, role DB authoritative; HTTPS app/provider dan PG TLS; dokumen AES-GCM, private local key, offline conversion; admin audit viewer aktual.
+- Ditemukan dan diperbaiki redirect logout SSO yang tertimpa, certificate AKI strict verification, explicit GCM tag length dan JSX parser warnings. Triage scanner tidak disamakan dengan zero risk.
+- Verifikasi terbaru: 44 backend tests (DB/security opt-in aktif, termasuk tiga test audit fail-closed/minimization), 84 SQL assertions beserta migration guards, 4 Python tests, build/typecheck, SCA nol, custom/community Semgrep, Gitleaks, bounded HTTPS DAST dan browser ketiga role. Bukti/limit pada `security/SECURITY_TEST_RESULTS.md`.
+- Source kebutuhan, backlog, DFD/STRIDE/risk, matrix authorization, encryption/audit, RoE/assessment, findings/remediation dan script rekaman tersedia dari `security/UTS2_SECURITY_MASTER_GUIDE.md`.
+- Kolaborasi mitra dan rekaman aktual belum dilaksanakan: PENDING EXTERNAL EXECUTION. Pipeline remote mempunyai status terpisah pada delivery/PR; review implementer bukan approval anggota tim.
+
 ## 2 December 2026 — continuation audit
 
 - Confirmed `/Users/hoesnicodes/Developer/BSCAdmission` was empty and had no `.git` directory.

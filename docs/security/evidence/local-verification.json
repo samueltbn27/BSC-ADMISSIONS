@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-02",
+  "environment": "macOS Apple Silicon, isolated synthetic PostgreSQL demo",
+  "backend_test_output": "\n> bsc-admissions-backend@0.1.0 test\n> vitest run\n\n\n RUN  v4.1.12 /Users/hoesnicodes/Developer/BSCAdmission/backend\n\n\n Test Files  10 passed (10)\n      Tests  44 passed (44)\n   Start at  15:38:54\n   Duration  2.57s (transform 832ms, setup 251ms, import 3.50s, tests 5.32s, environment 1ms)\n\n",
+  "python_test_output": "test_permissions_and_symlink_rejection (test_security_tooling.SecretFileTests.test_permissions_and_symlink_rejection) ... ok\ntest_error_does_not_print_database_values (test_tooling.ToolingTests.test_error_does_not_print_database_values) ... ok\ntest_rollback_requires_explicit_flag (test_tooling.ToolingTests.test_rollback_requires_explicit_flag) ... ok\ntest_sql_literal_escaping (test_tooling.ToolingTests.test_sql_literal_escaping) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nOK\n",
+  "database_assertion_tail": "Isolated test database: bsc_test_49904cb74f4e41609e3796c20627e213\nMigrations applied; checksums verified.\nMigrations applied; checksums verified.\nMigrations applied; checksums verified.\nReference data seeded idempotently; existing reference values preserved.\nReference data seeded idempotently; existing reference values preserved.\nSQL integration assertions: 84 passed.\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nMigrations applied; checksums verified.\nReference data seeded idempotently; existing reference values preserved.\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nMigrations applied; checksums verified.\nPASS: concurrent fresh migrations, repeat migration/seed/bootstrap, SQL assertions, full rollback/reapply, data rollback guard, checksum rejection.\nScratch database retained (synthetic data only): bsc_test_49904cb74f4e41609e3796c20627e213\nNon-superuser NOLOGIN migration owner retained: bsc_owner_8887312f68444fc884570e51fc014d97\n",
+  "backend-audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "frontend-audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "semgrep": {
+    "findings": 0,
+    "errors": 0
+  },
+  "semgrep-community": {
+    "findings": 0,
+    "errors": 0
+  },
+  "bandit_full_metrics": {
+    "CONFIDENCE.HIGH": 29,
+    "CONFIDENCE.LOW": 12,
+    "CONFIDENCE.MEDIUM": 2,
+    "CONFIDENCE.UNDEFINED": 0,
+    "SEVERITY.HIGH": 0,
+    "SEVERITY.LOW": 29,
+    "SEVERITY.MEDIUM": 14,
+    "SEVERITY.UNDEFINED": 0,
+    "loc": 503,
+    "nosec": 0,
+    "skipped_tests": 0
+  },
+  "gitleaks_history_findings": 0,
+  "dast": {
+    "scope": "local bounded DAST smoke only",
+    "tls_certificate_verified": true,
+    "checks": [
+      {
+        "path": "/health",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/catalog",
+        "status": 200,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/dashboard/siswa",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/dashboard/panitia",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/dashboard/admin",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/admin/security-events",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "path": "/api/v1/auth/oidc/callback",
+        "status": 401,
+        "result": "PASS"
+      },
+      {
+        "case": "foreign origin mutation",
+        "result": "PASS"
+      }
+    ]
+  },
+  "limitations": [
+    "Browser smoke is local, not maintained CI E2E",
+    "DAST is bounded custom smoke, not full pentest",
+    "Bandit medium/low findings triaged, not zero-findings",
+    "External Red/Blue and video pending"
+  ],
+  "source_commit": "85550f1",
+  "remote_workflow": "NOT RUN \u2014 GitHub rejected push: workflow OAuth scope missing",
+  "ci_database_parity_tail": "Isolated test database: bsc_test_401988c19e8b456c93ea8383957679ec\nMigrations applied; checksums verified.\nMigrations applied; checksums verified.\nMigrations applied; checksums verified.\nReference data seeded idempotently; existing reference values preserved.\nReference data seeded idempotently; existing reference values preserved.\nSQL integration assertions: 84 passed.\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nMigrations applied; checksums verified.\nReference data seeded idempotently; existing reference values preserved.\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nLatest migration rolled back (if present).\nMigrations applied; checksums verified.\nPASS: concurrent fresh migrations, repeat migration/seed/bootstrap, SQL assertions, full rollback/reapply, data rollback guard, checksum rejection.\nScratch database retained (synthetic data only): bsc_test_401988c19e8b456c93ea8383957679ec\nNon-superuser NOLOGIN migration owner retained: bsc_owner_12af1f900ac64b2e8f3b9113673f1c03\nMigrations applied; checksums verified.\nReference data seeded idempotently; existing reference values preserved.\n\n> bsc-admissions-backend@0.1.0 demo:seed\n> tsx scripts/seed-demo.ts\n\n6 akun sintetis, 1 periode, 3 pendaftaran, dan berkas dummy dibuat. Password tidak dicetak.\n\n> bsc-admissions-backend@0.1.0 test\n> vitest run\n\n\n RUN  v4.1.12 /Users/hoesnicodes/Developer/BSCAdmission/.local/security/ci-check/backend\n\n\n Test Files  10 passed (10)\n      Tests  44 passed (44)\n   Start at  15:43:03\n   Duration  2.76s (transform 845ms, setup 235ms, import 3.26s, tests 5.66s, environment 1ms)\n\n"
+}

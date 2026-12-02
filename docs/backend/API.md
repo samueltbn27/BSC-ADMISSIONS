@@ -1,5 +1,21 @@
 # Dokumentasi API — BSC Admissions
 
+## Tambahan security sprint
+
+Mode HTTPS lokal memakai base `https://localhost:4443/api/v1`, built frontend pada origin yang sama.
+
+| Endpoint | Akses / kontrak |
+|---|---|
+| GET `/auth/oidc/config` | Publik, `{data:{enabled:boolean}}` |
+| GET `/auth/oidc/login` | Publik, redirect provider; PKCE/state/nonce dan cookie flow Secure HttpOnly |
+| GET `/auth/oidc/callback` | Callback provider, transaction sekali pakai, validasi standar; sukses set session lalu redirect dashboard; gagal 401 aman |
+| POST `/auth/logout` | Sesi valid; menghapus sesi lokal; `{data:{logout:true,redirect?:string}}` untuk end-session provider |
+| GET `/admin/security-events?limit=20&offset=0` | Admin saja, limit 1–100, offset 0–100000; `{data:{logs:[...],total:number}}` |
+
+Role provider tidak menjadi otoritas bisnis. Identity link issuer+subject diprovisikan DBA. Endpoint lama tetap berlaku; private download mendekripsi envelope setelah authorization dan mengirim attachment. `X-Request-Id` dipakai sebagai correlation ID API; supplementary audit failure mengembalikan 503 (mutasi bisnis mungkin sudah committed). Lihat [master guide](../security/UTS2_SECURITY_MASTER_GUIDE.md).
+
+## Kontrak Demo V1
+
 Base URL: `http://localhost:4000/api/v1`. Semua respons berbentuk `{"data": ...}` atau
 `{"error": {"code": "...", "message": "...", "requestId": "..."}}`.
 

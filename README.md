@@ -1,8 +1,10 @@
 # BSC Admissions — Demo V1 UTS Manpro
 
+Sprint keamanan UTS 2 (2 Desember 2026) menambah Keycloak OIDC, RBAC/ABAC terpusat, HTTPS/PostgreSQL TLS, AES-GCM dokumen dan audit keamanan. Mulai dari [UTS2 Security Master Guide](docs/security/UTS2_SECURITY_MASTER_GUIDE.md) untuk setup HTTPS, test/scanner, risiko dan panduan rekaman. Branch security melanjutkan Demo V1 secara bertingkat; PR #2 masih OPEN saat audit. Kolaborasi Red/Blue dan video aktual **PENDING EXTERNAL EXECUTION**.
+
 Prototype akademik Sistem Penerimaan Murid Baru SMK Bina Sarana Cendekia. **Gunakan data sintetis saja.** Demo V1 menghubungkan registrasi/login, draft biodata, jurusan PostgreSQL, unggah berkas privat, pengiriman, verifikasi panitia, catatan koreksi, histori, dan dashboard admin.
 
-Integrasi ini dilakukan **12 November 2026**, bukan klaim fitur selesai pada Sprint 1 (2–8 November). PR database [#1](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/1) terverifikasi merged ke main pada 6 November 2026 (merge `233df9b`, kontribusi `9b1e2bd`). Branch `PM-backend-fadlan` dan `frontend-dev-hafizd` diintegrasikan ke `feature/demo-v1-uts`. Per 2 Desember 2026 branch Demo V1 sudah tersedia di remote, belum memiliki Pull Request baru, dan belum digabung ke main.
+Integrasi Demo V1 dilakukan **12 November 2026**, bukan klaim fitur selesai pada Sprint 1 (2–8 November). PR database [#1](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/1) terverifikasi merged ke main pada 6 November 2026 (merge `233df9b`, kontribusi `9b1e2bd`). Branch `PM-backend-fadlan` dan `frontend-dev-hafizd` diintegrasikan ke `feature/demo-v1-uts`. Per audit 2 Desember 2026 Demo V1 memiliki [PR #2](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/2), belum digabung ke main. Security sprint memakai base Demo V1 agar kontribusi tetap dapat direview terpisah.
 
 ## Mulai di checkout Demo V1
 

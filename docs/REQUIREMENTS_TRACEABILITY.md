@@ -1,5 +1,9 @@
 # Requirements Traceability Matrix
 
+## UTS 2 security sprint — 2 December 2026
+
+Instruksi security sprint kini tersedia melalui brief tertulis pengguna. RTM-15 di bawah adalah status historis Demo V1; kebutuhan baru dipetakan pada [security sprint backlog/traceability](security/SPRINT_BACKLOG.md), dengan source, acceptance criteria, expected/actual, evidence dan status eksternal terpisah. Mulai dari [master guide](security/UTS2_SECURITY_MASTER_GUIDE.md). Berkas asli DOCX belum dilampirkan, sehingga tidak diklaim telah diperiksa.
+
 ## Scope note
 
 The lecturer/team implementation brief in the continuation request is still a placeholder (`TEMPELKAN INSTRUKSI ...`). This matrix therefore maps the requirements that are explicit in the repository brief and the accepted Demo V1 scope. Rows that require a specific lecturer backlog are marked `BLOCKED — source requirement missing`; no extra product behavior is invented.
