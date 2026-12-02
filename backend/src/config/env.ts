@@ -11,6 +11,7 @@ const schema = z.object({
   PGHOST: z.string().default('127.0.0.1'),
   PGPORT: z.coerce.number().int().positive().default(5432),
   PGDATABASE: z.string().min(1),
+  PGSSL_CA_FILE: z.string().optional(),
   PGUSER_RUNTIME: z.string().min(1),
   PGPASSWORD_RUNTIME: z.string().default(''),
   PGUSER_AUTH: z.string().min(1),
@@ -32,6 +33,13 @@ const schema = z.object({
   RATE_LIMIT_AUTH_MAX: z.coerce.number().int().positive().default(10),
 
   FRONTEND_DIST: z.string().optional(),
+  DOCUMENT_KEY_FILE: z.string().optional(),
+  TLS_CERT_FILE: z.string().optional(),
+  TLS_KEY_FILE: z.string().optional(),
+  OIDC_ISSUER: z.string().url().optional(),
+  OIDC_CLIENT_ID: z.string().default('bsc-admissions'),
+  OIDC_REDIRECT_URI: z.string().url().optional(),
+  OIDC_ALLOW_HTTP_LOOPBACK: z.string().default('false').transform(v => v === 'true'),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -42,3 +50,7 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+if (Boolean(env.TLS_CERT_FILE) !== Boolean(env.TLS_KEY_FILE)) throw new Error('TLS requires both certificate and key');
+if (env.OIDC_ISSUER && (!env.OIDC_REDIRECT_URI || !env.COOKIE_SECURE || !env.DOCUMENT_KEY_FILE)) {
+  throw new Error('OIDC security mode requires redirect URI, secure cookies, and document encryption');
+}

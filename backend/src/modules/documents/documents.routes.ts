@@ -8,6 +8,8 @@ import { env } from '../../config/env.js';
 import { requireAuth, requireRole, type AuthedRequest } from '../../middlewares/auth.js';
 import { ApiError, asyncHandler, ok } from '../../utils/http.js';
 import { EXT_BY_MIME, randomObjectKey, resolveStoragePath, validateContent } from '../../utils/files.js';
+import { encodeDocument, decodeDocument } from '../../security/storage.js';
+import { enforce, type Resource } from '../../security/policy.js';
 
 export const documentRoutes = Router();
 
@@ -48,6 +50,8 @@ documentRoutes.post(
 
     // Authorize before decoding or writing any file. DB repeats this check atomically.
     const owned = await callFn('get_application', [req.user!.id, body.applicationId]) as any;
+    const attributes = await callFn('resource_attributes',[req.user!.id,body.applicationId]) as Resource;
+    enforce(req.user,'document.upload',attributes);
     if (!['draft', 'correction_requested'].includes(owned.application.status)) {
       throw new ApiError(409, 'LOCKED', 'Dokumen hanya dapat diganti saat draft atau perbaikan.');
     }
@@ -73,7 +77,7 @@ documentRoutes.post(
     const storageKey = `applications/${body.applicationId}/${randomObjectKey()}`;
     const destination = resolveStoragePath(storageKey, uploadRoot);
     await fs.mkdir(path.dirname(destination), { recursive: true, mode: 0o700 });
-    await fs.writeFile(destination, req.file.buffer, { flag: 'wx', mode: 0o600 });
+    await fs.writeFile(destination, encodeDocument(req.file.buffer,storageKey), { flag: 'wx', mode: 0o600 });
 
     try {
       const id = await callFn('put_document', [
@@ -115,16 +119,16 @@ documentRoutes.get(
       throw new ApiError(404, 'NOT_FOUND', 'Berkas tidak ditemukan');
     }
     if (!stat.isFile()) throw new ApiError(404, 'NOT_FOUND', 'Berkas tidak ditemukan');
-    const ext = EXT_BY_MIME[doc.mime_type as keyof typeof EXT_BY_MIME] ?? 'bin';
+    if (!Object.hasOwn(EXT_BY_MIME,doc.mime_type)) throw new ApiError(500,'INVALID_STORED_TYPE','Berkas tidak dapat diunduh');
+    const ext = EXT_BY_MIME[doc.mime_type as keyof typeof EXT_BY_MIME];
     res.setHeader('Content-Type', doc.mime_type);
-    res.setHeader('Content-Length', String(stat.size));
+    const bytes = decodeDocument(await fs.readFile(filePath),doc.storage_key);
+    res.setHeader('Content-Length', String(bytes.length));
     res.setHeader('Content-Disposition', `attachment; filename="dokumen-${doc.id}.${ext}"`);
     res.setHeader('Cache-Control', 'private, no-store');
-    const stream = (await import('node:fs')).createReadStream(filePath);
-    stream.on('error', () => {
-      if (!res.headersSent) res.status(500).end();
-    });
-    stream.pipe(res);
+    // Authorized, validated binary attachment; never an HTML response. Helmet sets nosniff.
+    // nosemgrep: javascript.express.security.audit.xss.direct-response-write.direct-response-write
+    res.send(bytes);
   })
 );
 

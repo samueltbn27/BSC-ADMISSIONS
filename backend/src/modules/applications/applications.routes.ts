@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { callFn, selectFn } from '../../db/call.js';
 import { requireAuth, requireRole, type AuthedRequest } from '../../middlewares/auth.js';
 import { asyncHandler, ok } from '../../utils/http.js';
+import { enforce, type Resource } from '../../security/policy.js';
 
 export const applicationRoutes = Router();
 
@@ -96,6 +97,7 @@ applicationRoutes.patch(
   requireRole('applicant'),
   asyncHandler(async (req: AuthedRequest, res) => {
     const body = changeMajorSchema.parse(req.body);
+    enforce(req.user,'application.edit',await callFn('resource_attributes',[req.user!.id,req.params.id]) as Resource);
     await callFn('change_major', [req.user!.id, req.params.id, body.majorId]);
     ok(res, { updated: true });
   })

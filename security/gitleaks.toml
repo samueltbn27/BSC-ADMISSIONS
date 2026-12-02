@@ -1,0 +1,6 @@
+title = "BSC source secret scanning"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Local ignored runtime artifacts and vendored build/dependencies"
+paths = ['''(^|/)\.local/''', '''(^|/)node_modules/''', '''(^|/)dist/''', '''(^|/)\.git/''', '''(^|/)\.env$''']

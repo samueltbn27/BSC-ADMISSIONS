@@ -64,7 +64,7 @@ export function useAuth() {
   });
 
   const logout = useMutation({
-    mutationFn: () => api.post<{ logout: boolean }>('/auth/logout'),
+    mutationFn: () => api.post<{ logout: boolean; redirect?: string }>('/auth/logout'),
     onSuccess: () => {
       setCachedUser(null);
       queryClient.clear();

@@ -33,6 +33,7 @@ const ACTION_LABEL: Record<string, string> = {
 export default function AdminAuditLog() {
   const [page, setPage] = useState(1);
   const pageSize = 20;
+  const events = useQuery({queryKey:['security-events',page],queryFn:()=>api.get<{logs:{id:string;occurred_at:string;actor_role:string|null;action:string;result:string;correlation_id:string}[];total:number}>(`/admin/security-events?limit=20&offset=${(page-1)*20}`)});
 
   const logs = useQuery({
     queryKey: ['admin', 'audit-log', page],
@@ -48,6 +49,9 @@ export default function AdminAuditLog() {
   return (
     <div>
       <PageHeader title="Audit Log" description="Riwayat aktivitas penting sistem." />
+      <Card className="mb-6"><CardContent className="overflow-x-auto p-4"><h2 className="mb-3 font-semibold">Security Events</h2>
+        {events.isError ? <p>Audit keamanan gagal dimuat. Coba muat ulang.</p> : <table className="w-full text-left text-sm"><thead><tr><th>Waktu</th><th>Role</th><th>Aksi</th><th>Hasil</th><th>Correlation ID</th></tr></thead><tbody>{events.data?.logs.map(e=><tr key={e.id} className="border-t"><td className="py-2">{formatDate(e.occurred_at,true)}</td><td>{e.actor_role??'anonymous'}</td><td>{e.action}</td><td>{e.result}</td><td className="font-mono text-xs">{e.correlation_id}</td></tr>)}</tbody></table>}
+      </CardContent></Card>
 
       {logs.data!.logs.length === 0 ? (
         <EmptyState message="Belum ada aktivitas." />

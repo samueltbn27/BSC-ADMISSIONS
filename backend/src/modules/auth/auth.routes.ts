@@ -5,6 +5,7 @@ import { sessionStore } from '../../session/store.js';
 import { requireAuth, type AuthedRequest } from '../../middlewares/auth.js';
 import { ApiError, asyncHandler, ok } from '../../utils/http.js';
 import { changePassword, changePasswordSchema, credentialsSchema, login, register } from './auth.service.js';
+import { oidcLogoutUrl } from './oidc.routes.js';
 
 export const authRoutes = Router();
 
@@ -32,10 +33,11 @@ authRoutes.post('/register', authLimiter, asyncHandler(async (req, res) => {
   })
 );
 
-authRoutes.post('/login', authLimiter, asyncHandler(async (req, res) => {
+authRoutes.post('/login', authLimiter, asyncHandler(async (req: AuthedRequest, res) => {
     const body = credentialsSchema.parse(req.body);
     const user = await login(body.email, body.password);
     const session = sessionStore.create(user);
+    req.user = {...user,sessionId:session.sid};
     res.cookie(env.SESSION_COOKIE_NAME, session.sid, cookieOptions);
     ok(res, { user });
   })
@@ -45,9 +47,10 @@ authRoutes.post(
   '/logout',
   requireAuth,
   asyncHandler(async (req: AuthedRequest, res) => {
+    const wasOidc = sessionStore.get(req.user!.sessionId)?.oidc;
     sessionStore.delete(req.user!.sessionId);
     res.clearCookie(env.SESSION_COOKIE_NAME, { httpOnly: true, path: '/' });
-    ok(res, { logout: true });
+    ok(res, { logout: true, redirect:wasOidc ? await oidcLogoutUrl() : undefined });
   })
 );
 

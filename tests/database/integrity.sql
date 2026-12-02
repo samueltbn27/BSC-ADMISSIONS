@@ -149,7 +149,7 @@ SELECT bsc_tests.reject(format('EXECUTE injection_probe(%L,%L)', 'x'';DROP SCHEM
 DEALLOCATE injection_probe;
 RESET ROLE;
 
-SELECT bsc_tests.ok((SELECT count(*) = 12 FROM information_schema.tables WHERE table_schema='bsc' AND table_type='BASE TABLE' AND table_name <> 'school_announcements'), 'twelve core tables remain intact');
+SELECT bsc_tests.ok((SELECT count(*) = 12 FROM information_schema.tables WHERE table_schema='bsc' AND table_type='BASE TABLE' AND table_name IN ('users','roles','applicant_profiles','majors','admission_periods','applications','document_types','application_documents','verification_records','application_status_history','selection_results','audit_logs')), 'twelve core tables remain intact');
 SELECT bsc_tests.ok((SELECT verification_status = 'approved' AND revision = 2 FROM bsc.application_documents WHERE id=:'doc'), 'replacement increments revision then reverified');
 SELECT bsc_tests.ok((SELECT array_agg(document_revision ORDER BY document_revision) = ARRAY[1,2] FROM bsc.verification_records WHERE document_id=:'doc'), 'historical verification retains document revision');
 SELECT bsc_tests.ok((SELECT count(*) = 9 FROM bsc.application_status_history WHERE application_id=:'app'), 'status history complete including creation and correction');
@@ -165,4 +165,16 @@ SELECT bsc_tests.ok((SELECT count(*) = 1 FROM bsc_auth.lookup_account('ALICE@EXA
 SELECT bsc_tests.reject('SELECT * FROM bsc.users', '42501', 'auth role cannot read table directly');
 SELECT bsc_tests.reject('SELECT bsc_api.get_catalog()', '42501', 'auth role separated from application capability');
 RESET ROLE;
+-- Security sprint migration 004 assertions, kept in this rollback-only fixture.
+SET ROLE bsc_runtime;
+SELECT bsc_api.record_security_event(:'alice','login','session',NULL,'success',gen_random_uuid(),200) AS event_id \gset
+SELECT bsc_tests.reject('SELECT * FROM bsc.security_events', '42501', 'runtime cannot directly read security audit');
+SELECT bsc_tests.reject('DELETE FROM bsc.security_events', '42501', 'runtime cannot delete security audit');
+SELECT bsc_tests.reject('SELECT * FROM bsc.external_identities', '42501', 'runtime cannot read identity links');
+SELECT bsc_tests.reject(format('SELECT bsc_api.list_security_events(%L)', :'alice'), '42501', 'applicant cannot read security audit');
+SELECT bsc_tests.reject(format('SELECT bsc_api.list_security_events(%L)', :'committee'), '42501', 'committee cannot read security audit');
+SELECT bsc_tests.ok(jsonb_array_length(bsc_api.list_security_events(:'admin')->'logs')=1, 'admin can read actual security event');
+RESET ROLE;
+SELECT bsc_tests.reject('UPDATE bsc.security_events SET result=''failure''', '42501', 'append-only trigger rejects owner mutation');
+SELECT bsc_tests.reject('TRUNCATE bsc.security_events', '42501', 'append-only trigger rejects truncate');
 ROLLBACK;

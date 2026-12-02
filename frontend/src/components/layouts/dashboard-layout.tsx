@@ -144,8 +144,8 @@ export function DashboardLayout() {
         loading={logout.isPending}
         onConfirm={() => {
           logout.mutate(undefined, {
-            onSuccess: () => {
-              window.location.href = '/';
+            onSuccess: (data) => {
+              window.location.href = data.redirect ?? '/';
             },
           });
         }}

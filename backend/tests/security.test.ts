@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+vi.mock('../src/security/audit.js', () => ({securityAudit:(_req:unknown,_res:unknown,next:()=>void)=>next()}));
 
 const m = vi.hoisted(() => ({
   callFn: vi.fn(),

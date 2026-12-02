@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/lib/api';
 
 const schema = z.object({
   email: z.string().email('Format email tidak valid'),
@@ -19,6 +21,7 @@ type FormValues = z.infer<typeof schema>;
 
 export default function Login() {
   const { login } = useAuth();
+  const sso = useQuery({queryKey:['oidc-config'],queryFn:()=>api.get<{enabled:boolean}>('/auth/oidc/config')});
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = params.get('next') || '/dashboard';
@@ -51,6 +54,7 @@ export default function Login() {
 
       <Card>
         <CardContent className="p-6">
+          {sso.data?.enabled && <a href="/api/v1/auth/oidc/login" className="mb-6 block rounded-lg bg-primary-900 px-4 py-3 text-center font-medium text-white">Masuk dengan SSO Sekolah</a>}
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
               <Label htmlFor="email">Email</Label>
