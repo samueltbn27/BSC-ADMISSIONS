@@ -8,6 +8,7 @@ import { hashPassword } from '../src/utils/argon2id.js';
 import { callFn } from '../src/db/call.js';
 import { runtimePool, authPool } from '../src/db/pool.js';
 import { env } from '../src/config/env.js';
+import { encodeDocument } from '../src/security/storage.js';
 
 if (process.env.DEMO_BOOTSTRAP !== '1' || env.PGDATABASE !== 'bsc_demo_v1') {
   throw new Error('Gunakan python3 scripts/demo.py setup/reset pada cluster demo khusus.');
@@ -64,7 +65,7 @@ try {
       const dest = path.join(env.UPLOAD_DIR, key);
       await fs.mkdir(path.dirname(dest), { recursive: true, mode: 0o700 });
       const bytes = photo ? pngBytes : pdfBytes;
-      await fs.writeFile(dest, bytes, { mode: 0o600 });
+      await fs.writeFile(dest, encodeDocument(bytes,key), { mode: 0o600 });
       await callFn('put_document', [actor, app, type.id, key, photo ? 'image/png' : 'application/pdf', bytes.length]);
     }
     await callFn('change_application_status', [actor, app, 'submitted', null]);

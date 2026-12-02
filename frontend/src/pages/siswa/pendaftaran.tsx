@@ -213,7 +213,7 @@ function Detail({ id }: { id: string }) {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
-          <CardHeader><CardTitle>Periode & Jurusan</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Periode &amp; Jurusan</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <div>
               <Label htmlFor="majorId">Jurusan</Label>
@@ -266,7 +266,7 @@ function Detail({ id }: { id: string }) {
               <Button variant="secondary" className="w-full">Kelola Dokumen</Button>
             </Link>
             <Link to={`/siswa/status?app=${id}`} className="block">
-              <Button variant="outline" className="w-full">Lihat Status & Riwayat</Button>
+              <Button variant="outline" className="w-full">Lihat Status &amp; Riwayat</Button>
             </Link>
           </CardContent>
         </Card>

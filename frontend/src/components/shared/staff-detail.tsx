@@ -139,7 +139,7 @@ export function StaffDetail({ id, backPath }: Props) {
 
         <Card>
           <CardHeader>
-            <CardTitle>Catatan & Tindakan</CardTitle>
+            <CardTitle>Catatan &amp; Tindakan</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {(transitions[app.status] ?? []).map((t) => (

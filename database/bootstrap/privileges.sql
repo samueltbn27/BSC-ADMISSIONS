@@ -41,6 +41,12 @@ GRANT USAGE ON SCHEMA bsc_api TO bsc_runtime;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA bsc_api TO bsc_runtime;
 GRANT USAGE ON SCHEMA bsc_auth TO bsc_authenticator;
 GRANT EXECUTE ON FUNCTION bsc_auth.lookup_account(text) TO bsc_authenticator;
+-- Optional additive migration 004; do not break database-only earlier deployments.
+DO $$ BEGIN
+    IF to_regprocedure('bsc_auth.resolve_identity(text,text)') IS NOT NULL THEN
+        GRANT EXECUTE ON FUNCTION bsc_auth.resolve_identity(text,text) TO bsc_authenticator;
+    END IF;
+END $$;
 -- Isolation in this application database, not in any other/shared database.
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 SELECT format('REVOKE CREATE, TEMPORARY ON DATABASE %I FROM PUBLIC, bsc_runtime, bsc_authenticator', current_database()) \gexec

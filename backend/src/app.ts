@@ -16,6 +16,8 @@ import { selectionRoutes } from './modules/selection/selection.routes.js';
 import { adminRoutes } from './modules/admin/admin.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { publicRoutes } from './modules/public/public.routes.js';
+import { securityAudit } from './security/audit.js';
+import { oidcRoutes } from './modules/auth/oidc.routes.js';
 
 export const app = express();
 
@@ -24,6 +26,7 @@ app.use(helmet({ contentSecurityPolicy: { directives: {
   'upgrade-insecure-requests': env.NODE_ENV === 'production' ? [] : null,
 } } }));
 app.use(cookieParser());
+app.use('/api', securityAudit);
 app.use(express.json({ limit: '100kb' }));
 app.use('/api', (_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
 
@@ -56,6 +59,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.use('/api/v1/auth/oidc', csrfGuard, oidcRoutes);
 app.use('/api/v1/auth', csrfGuard, authRoutes);
 app.use('/api/v1', csrfGuard, publicRoutes);
 app.use('/api/v1/catalog', csrfGuard, catalogRoutes);

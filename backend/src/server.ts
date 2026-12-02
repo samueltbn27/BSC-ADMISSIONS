@@ -1,14 +1,19 @@
 import { app } from './app.js';
 import { env } from './config/env.js';
 import { runtimePool, authPool } from './db/pool.js';
+import https from 'node:https';
+import fs from 'node:fs';
+import { loadKey } from './security/encryption.js';
 
 async function main() {
   await runtimePool.query('SELECT 1');
   await authPool.query('SELECT 1');
 
-  const server = app.listen(env.PORT, env.HOST, () => {
-    console.log(`BSC Admissions API berjalan di http://localhost:${env.PORT} (${env.NODE_ENV})`);
-  });
+  if (env.DOCUMENT_KEY_FILE) loadKey(env.DOCUMENT_KEY_FILE);
+  const server = env.TLS_CERT_FILE && env.TLS_KEY_FILE
+    ? https.createServer({cert:fs.readFileSync(env.TLS_CERT_FILE),key:fs.readFileSync(env.TLS_KEY_FILE),minVersion:'TLSv1.2'},app).listen(env.PORT,env.HOST)
+    : app.listen(env.PORT,env.HOST);
+  server.on('listening',()=>console.log(`BSC Admissions API berjalan di ${env.TLS_CERT_FILE?'https':'http'}://localhost:${env.PORT} (${env.NODE_ENV})`));
 
   const shutdown = (signal: string) => {
     console.log(`${signal} diterima, menutup server...`);
@@ -23,7 +28,7 @@ async function main() {
   process.on('SIGTERM', () => shutdown('SIGTERM'));
 }
 
-main().catch((err) => {
-  console.error('Gagal memulai server:', err);
+main().catch(() => {
+  console.error('Gagal memulai server; periksa konfigurasi database/TLS/key secara privat.');
   process.exit(1);
 });

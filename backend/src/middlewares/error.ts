@@ -16,7 +16,7 @@ function mapDbError(err: DbError): { status: number; code: string; message: stri
 }
 
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction) {
-  const requestId = crypto.randomUUID();
+  const requestId = String(res.getHeader('X-Request-Id') ?? crypto.randomUUID());
 
   let status = 500;
   let code = 'INTERNAL_ERROR';

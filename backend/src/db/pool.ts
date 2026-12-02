@@ -1,9 +1,12 @@
 import pg from 'pg';
 import { env } from '../config/env.js';
+import fs from 'node:fs';
 
 const { Pool } = pg;
+const ssl = env.PGSSL_CA_FILE ? {ca:fs.readFileSync(env.PGSSL_CA_FILE,'utf8'),rejectUnauthorized:true} : undefined;
 
 export const runtimePool = new Pool({
+  ssl,
   host: env.PGHOST,
   port: env.PGPORT,
   database: env.PGDATABASE,
@@ -15,6 +18,7 @@ export const runtimePool = new Pool({
 });
 
 export const authPool = new Pool({
+  ssl,
   host: env.PGHOST,
   port: env.PGPORT,
   database: env.PGDATABASE,
