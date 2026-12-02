@@ -15,7 +15,7 @@ Source: the user's post-merge/redesign brief. The earlier scope notes and matric
 | UI-07 | Admin pages/audit | Actual data, actor/role/time/action/resource/result/correlation, independent pagination | PASS | Admin and audit screenshots; responsive/contrast records |
 | UI-08 | Accessibility/responsive; shell/primitives/forms | Four widths; labels/focus/Escape/errors/reduced motion; contrast samples | PARTIAL — targeted checks pass | 132 layout checks, 17 interaction checks, 541 text samples; full screen-reader/cross-browser WCAG audit not run |
 | UI-09 | Preserve security/contracts | Builds and regression pass against real isolated PostgreSQL and TLS | PASS for tested scope | 44 backend, 84 SQL, 5 Python, 9 HTTPS; scanner limits in QA report |
-| UI-10 | Evidence/delivery | Versioned screenshots/guides, structured commits, push and PR without auto-merge | PARTIAL | Local implementation/evidence complete; actual remote outcome in Git delivery, no reviewer approval claimed |
+| UI-10 | Evidence/delivery | Versioned screenshots/guides, structured commits, push and PR without auto-merge | PARTIAL / remote BLOCKED | Local implementation/evidence complete; actual push rejected for missing OAuth `workflow` scope. PR body prepared; no PR/CI/reviewer approval claimed |
 
 The task does not declare an official deployment, full WCAG conformance, external Red/Blue execution or completed recording.
 

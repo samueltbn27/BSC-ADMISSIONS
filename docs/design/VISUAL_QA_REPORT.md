@@ -25,6 +25,8 @@ Baseline: 32 captures in `screenshots/before/` (30 application routes including 
 | Bandit high severity gate | PASS | 0 high; 29 low and 14 medium remain visible in scanner metrics and require the existing triage context |
 | Dependency audit | PASS | Backend/frontend each 0 reported vulnerabilities at this execution |
 | Staged secret scan | PASS for text/files; binary-diff false positive triaged | Text diff and actual evidence files: zero leaks. An extra scan of Git's base85 PNG patch encoding matched the Sourcegraph-token rule inside `panitia-dashboard-390.png`; this is encoded image patch data, not a credential. No scanner rule or workflow was weakened. Private config/realm/keys/accounts excluded |
+| Git history secret scan | PASS | Gitleaks: 41 commits, zero leaks; redacted private log `.local/design/secrets-history.log` |
+| Remote publication / CI | BLOCKED / NOT RUN | GitHub rejected workflow-file push without OAuth `workflow` scope; no PR or remote Actions PASS claimed |
 
 Logs retained privately under `.local/design/` to avoid committing raw environment details. Machine-readable browser evidence is sanitized and versioned here. GitHub workflow status is recorded separately in `GIT_DELIVERY.md`; local tests are not a GitHub Actions PASS.
 

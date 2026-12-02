@@ -26,7 +26,9 @@ Integrated security includes STRIDE/risk documentation, Argon2id login, secure s
 - Actual browser register → profile → PPLG → 3 uploads → submit → committee OIDC → approve documents → verify → student status. SSO/logout checked for all three roles.
 - 33 routes × four widths (390/768/1024/1440): 132 checks, no page overflow, missing labels/alt, nested controls, undersized active buttons or runtime/console errors in the completed sweep.
 - 17 targeted keyboard/validation/session/role/progress/Keycloak checks; 541 rendered-text contrast samples on seven views. This is targeted coverage, not full WCAG certification.
-- Custom Semgrep: zero findings; Bandit high severity: zero (29 low/14 medium remain triaged); dependency audits: zero reported vulnerabilities. Staged/history secret scan results and remote delivery state are documented with actual outcomes.
+- Custom Semgrep: zero findings; Bandit high severity: zero (29 low/14 medium remain triaged); dependency audits: zero reported vulnerabilities. Gitleaks: staged text, actual evidence files and 41-commit history show zero leaks. An extra base85 PNG-patch match was triaged as image encoding; details remain in the QA report.
+
+Publication status when this body was prepared: HTTPS push rejected for missing OAuth `workflow` scope. Remote Actions has not run. This file is a prepared PR body, not evidence that a PR already exists; refresh delivery/CI status after publishing.
 
 Detailed evidence: [visual QA report](docs/design/VISUAL_QA_REPORT.md), machine-readable browser records and structured screenshots in `docs/design/`. Earlier rapid sweeps hit unchanged rate limits; final sweeps were paced, without disabling security controls.
 

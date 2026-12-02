@@ -5,12 +5,20 @@ Repository: `samueltbn27/BSC-ADMISSIONS`. Feature: `feature/professional-ui-ux`;
 - Fetched and verified main `81894a5`, PR #1/#2 merged. No security PR exists; security `727ebe7` is not an ancestor of main.
 - Local merge `d73a71f` integrates existing security contributions on top of main without rewriting them.
 - Implementation commit `bcca385`: shared design system/shell, real student progress, public/auth/staff/admin UX, native dialogs, lazy routes, Keycloak theme and preservation test.
-- Documentation/evidence commit follows; use `git log -1 --oneline` for the actual tip rather than treating a historical hash as current.
+- Documentation/evidence commit `507b524` records the redesign, 129 screenshots, sanitized browser results and current demonstration guide. A final delivery-status commit follows; use `git log -1 --oneline` for the actual tip.
 - Main is an ancestor of the feature branch at final fetch; no integration conflict is detected against current main. Migrations 001–004 have not been rewritten by the redesign.
 
 ## Delivery status
 
-Final push/PR attempt is recorded below after execution. Preflight: CLI OAuth token lacks `workflow`; SSH authentication was tested and rejected (`publickey`), with no loaded agent identity. The branch includes the existing security workflow, so HTTPS push may require the account owner to grant workflow scope. The workflow is preserved rather than removed to make a push succeed.
+**BLOCKED — remote push / PR creation, 2 December 2026.** The actual `git push -u origin feature/professional-ui-ux` at `507b524` was rejected by GitHub:
+
+> refusing to allow an OAuth App to create or update workflow `.github/workflows/security.yml` without `workflow` scope
+
+CLI authentication is valid for account `hoesnial`, but its OAuth scopes omit `workflow`. SSH was also actually tested and rejected (`publickey`), with no loaded agent identity. The existing security workflow is preserved. No force push, main merge, token disclosure or workflow removal was attempted. A matching PR query returned `[]`; no PR was created. GitHub Actions is **NOT RUN** because the feature ref could not be published.
+
+Local quality gates completed before push. Gitleaks history scan: **41 commits, zero leaks**. Staged text and actual evidence-file scans: zero leaks. One extra base85 binary-diff match was traced to PNG patch encoding and documented in the QA report. Review against main covered the entire integrated security/UI branch (272 changed files at the attempted tip); current main remained an ancestor, with no detected conflict.
+
+The account owner must authorize the workflow scope before the prepared branch can be pushed. After authorization, run the commands below, check again for an existing PR and create one only when absent. The scope requirement comes from GitHub's actual server rejection, not a requested code-review approval.
 
 Prepared PR title: **feat: redesign admissions experience and integrate UTS 2 security**.
 Body: `PULL_REQUEST.md`, covering the entire branch against main, including security.
