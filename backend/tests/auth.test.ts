@@ -1,4 +1,6 @@
 import { vi } from 'vitest';
+// This suite isolates auth logic. Audit persistence is tested against real PostgreSQL separately.
+vi.mock('../src/security/audit.js', () => ({securityAudit:(_req:unknown,_res:unknown,next:()=>void)=>next()}));
 
 const m = vi.hoisted(() => ({
   callFn: vi.fn(),

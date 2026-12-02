@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { formatBytes, formatDate, STATUS_LABEL } from '@/lib/utils';
 import type { ApplicationDetail, Catalog } from '@/types';
-import { Button } from '@/components/ui/button';
+import { Button, buttonStyles } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -76,7 +76,11 @@ export function StaffDetail({ id, backPath }: Props) {
       toast.error('Catatan perbaikan wajib diisi');
       return;
     }
-    verifyDoc.mutate({ documentId: docId, status, note: status === 'correction_requested' ? note : undefined });
+    verifyDoc.mutate({
+      documentId: docId,
+      status,
+      note: status === 'correction_requested' ? note : undefined,
+    });
   };
 
   const transitions: Record<string, { label: string; status: string; requiresNote?: boolean }[]> = {
@@ -106,7 +110,9 @@ export function StaffDetail({ id, backPath }: Props) {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
-          <CardHeader><CardTitle>Biodata</CardTitle></CardHeader>
+          <CardHeader>
+            <CardTitle>Biodata</CardTitle>
+          </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4 text-sm">
             <div className="col-span-2">
               <p className="text-xs text-slate-500">Nama Lengkap</p>
@@ -123,7 +129,11 @@ export function StaffDetail({ id, backPath }: Props) {
             <div>
               <p className="text-xs text-slate-500">Jenis Kelamin</p>
               <p className="font-medium text-slate-800">
-                {detail.profile.gender === 'L' ? 'Laki-laki' : detail.profile.gender === 'P' ? 'Perempuan' : '-'}
+                {detail.profile.gender === 'L'
+                  ? 'Laki-laki'
+                  : detail.profile.gender === 'P'
+                    ? 'Perempuan'
+                    : '-'}
               </p>
             </div>
             <div>
@@ -139,7 +149,7 @@ export function StaffDetail({ id, backPath }: Props) {
 
         <Card>
           <CardHeader>
-            <CardTitle>Catatan & Tindakan</CardTitle>
+            <CardTitle>Catatan &amp; Tindakan</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {(transitions[app.status] ?? []).map((t) => (
@@ -147,7 +157,12 @@ export function StaffDetail({ id, backPath }: Props) {
                 {t.requiresNote && (
                   <div className="mb-3">
                     <Label htmlFor="note">Catatan perbaikan (wajib)</Label>
-                    <Textarea id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Jelaskan apa yang perlu diperbaiki" />
+                    <Textarea
+                      id="note"
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder="Jelaskan apa yang perlu diperbaiki"
+                    />
                   </div>
                 )}
                 <Button
@@ -179,8 +194,11 @@ export function StaffDetail({ id, backPath }: Props) {
               <div className="space-y-1.5">
                 {detail.history.slice(-5).map((h, i) => (
                   <p key={i} className="text-xs text-slate-600">
-                    <span className="font-medium">{STATUS_LABEL[h.new_status] ?? h.new_status}</span>
-                    {' · '}{formatDate(h.changed_at, true)}
+                    <span className="font-medium">
+                      {STATUS_LABEL[h.new_status] ?? h.new_status}
+                    </span>
+                    {' · '}
+                    {formatDate(h.changed_at, true)}
                     {h.note ? ` — ${h.note}` : ''}
                   </p>
                 ))}
@@ -191,32 +209,54 @@ export function StaffDetail({ id, backPath }: Props) {
       </div>
 
       <Card className="mt-5">
-        <CardHeader><CardTitle>Dokumen</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>Dokumen</CardTitle>
+        </CardHeader>
         <CardContent className="space-y-3">
           {detail.documents.length === 0 ? (
             <p className="text-sm text-slate-500">Belum ada dokumen diunggah.</p>
           ) : (
             detail.documents.map((doc) => (
-              <div key={doc.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4">
+              <div
+                key={doc.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4"
+              >
                 <div>
-                  <div className="flex items-center gap-3">
-                    <p className="font-medium text-slate-900">{catalog.data?.document_types.find((t) => t.id === doc.document_type_id)?.name ?? `Dokumen #${doc.document_type_id}`}</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <p className="font-medium text-slate-900">
+                      {catalog.data?.document_types.find((t) => t.id === doc.document_type_id)
+                        ?.name ?? `Dokumen #${doc.document_type_id}`}
+                    </p>
                     <DocStatusBadge status={doc.verification_status} />
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
-                    {doc.mime_type} · {formatBytes(doc.size_bytes)} · revisi {doc.revision} · {formatDate(doc.uploaded_at, true)}
+                    {doc.mime_type} · {formatBytes(doc.size_bytes)} · revisi {doc.revision} ·{' '}
+                    {formatDate(doc.uploaded_at, true)}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <a href={api.downloadUrl(`/dokumen/${doc.id}/download`)} download>
-                    <Button variant="outline" size="sm">Unduh</Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={api.downloadUrl(`/dokumen/${doc.id}/download`)}
+                    download
+                    className={buttonStyles('outline', 'sm', '')}
+                  >
+                    {' '}
+                    Unduh{' '}
                   </a>
                   {app.status === 'under_review' && (
                     <>
-                      <Button size="sm" onClick={() => docAction(doc.id, 'approved')} loading={verifyDoc.isPending}>
+                      <Button
+                        size="sm"
+                        onClick={() => docAction(doc.id, 'approved')}
+                        loading={verifyDoc.isPending}
+                      >
                         <CheckCircle2 className="h-4 w-4" /> Setujui
                       </Button>
-                      <Button variant="danger" size="sm" onClick={() => docAction(doc.id, 'correction_requested')}>
+                      <Button
+                        variant="danger"
+                        size="sm"
+                        onClick={() => docAction(doc.id, 'correction_requested')}
+                      >
                         Minta Perbaikan
                       </Button>
                     </>
@@ -230,7 +270,11 @@ export function StaffDetail({ id, backPath }: Props) {
 
       <ConfirmDialog
         open={pendingAction !== null}
-        title={pendingAction === 'correction_requested' ? 'Minta perbaikan?' : 'Lanjutkan transisi status?'}
+        title={
+          pendingAction === 'correction_requested'
+            ? 'Minta perbaikan?'
+            : 'Lanjutkan transisi status?'
+        }
         description={
           pendingAction === 'correction_requested'
             ? 'Calon siswa akan menerima catatan perbaikan dan dapat mengunggah ulang dokumen.'

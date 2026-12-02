@@ -2,90 +2,102 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, useNavigate } from 'react-router-dom';
-import { toast } from 'sonner';
-import { GraduationCap } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-
+import { AuthFrame } from '@/components/shared/auth-frame';
 const schema = z
   .object({
-    email: z.string().trim().toLowerCase().email('Format email tidak valid'),
-    password: z.string().min(8, 'Kata sandi minimal 8 karakter'),
+    email: z.string().trim().toLowerCase().email('Masukkan alamat email yang valid'),
+    password: z.string().min(8, 'Gunakan minimal 8 karakter').max(128),
     confirmPassword: z.string(),
   })
   .refine((v) => v.password === v.confirmPassword, {
-    message: 'Konfirmasi kata sandi tidak cocok',
+    message: 'Konfirmasi kata sandi belum sama',
     path: ['confirmPassword'],
   });
-
-type FormValues = z.infer<typeof schema>;
-
+type Values = z.infer<typeof schema>;
 export default function Register() {
   const { register: registerUser } = useAuth();
   const navigate = useNavigate();
-
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
-
-  const onSubmit = handleSubmit((values) => {
-    registerUser.mutate(
-      { email: values.email, password: values.password },
-      {
-        onSuccess: () => {
-          toast.success('Akun berhasil dibuat. Silakan masuk dengan email dan kata sandi Anda.');
-          navigate('/login');
-        },
-        onError: (err) => toast.error(err.message),
-      }
-    );
-  });
-
+  } = useForm<Values>({ resolver: zodResolver(schema), mode: 'onBlur' });
   return (
-    <div className="mx-auto flex max-w-md flex-col px-4 py-16">
-      <div className="mb-8 flex flex-col items-center text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-900">
-          <GraduationCap className="h-7 w-7 text-white" />
-        </div>
-        <h1 className="text-2xl font-bold text-slate-900">Daftar Calon Siswa</h1>
-        <p className="mt-1 text-sm text-slate-500">Buat akun untuk memulai pendaftaran</p>
-      </div>
-
-      <Card>
-        <CardContent className="p-6">
-          <form onSubmit={onSubmit} className="space-y-4">
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" autoComplete="email" maxLength={254} placeholder="nama@email.com" {...register('email')} />
-              {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
-            </div>
-            <div>
-              <Label htmlFor="password">Kata Sandi</Label>
-              <Input id="password" type="password" maxLength={128} autoComplete="new-password" placeholder="Minimal 8 karakter" {...register('password')} />
-              {errors.password && <p className="mt-1 text-xs text-red-600">{errors.password.message}</p>}
-            </div>
-            <div>
-              <Label htmlFor="confirmPassword">Konfirmasi Kata Sandi</Label>
-              <Input id="confirmPassword" type="password" maxLength={128} autoComplete="new-password" {...register('confirmPassword')} />
-              {errors.confirmPassword && <p className="mt-1 text-xs text-red-600">{errors.confirmPassword.message}</p>}
-            </div>
-            <Button type="submit" className="w-full" loading={registerUser.isPending}>
-              Daftar
-            </Button>
-          </form>
-          <p className="mt-6 text-center text-sm text-slate-500">
-            Sudah punya akun?{' '}
-            <Link to="/login" className="font-medium text-primary-700 hover:underline">
-              Masuk
-            </Link>
+    <AuthFrame>
+      <h1 className="text-3xl font-semibold">Buat akun calon siswa</h1>
+      <p className="mb-7 mt-3 text-sm leading-6 text-slate-600">
+        Gunakan email yang dapat Anda akses untuk masuk ke portal.
+      </p>
+      <form
+        noValidate
+        onSubmit={handleSubmit((v) =>
+          registerUser.mutate(
+            { email: v.email, password: v.password },
+            { onSuccess: () => navigate('/login?registered=1') }
+          )
+        )}
+        className="space-y-5"
+      >
+        {(
+          [
+            { name: 'email', label: 'Email', type: 'email', auto: 'email' },
+            { name: 'password', label: 'Kata sandi', type: 'password', auto: 'new-password' },
+            {
+              name: 'confirmPassword',
+              label: 'Konfirmasi kata sandi',
+              type: 'password',
+              auto: 'new-password',
+            },
+          ] as const
+        ).map((f) => (
+          <div key={f.name}>
+            <Label htmlFor={f.name}>{f.label}</Label>
+            <Input
+              id={f.name}
+              type={f.type}
+              maxLength={f.name === 'email' ? 254 : 128}
+              autoComplete={f.auto}
+              aria-invalid={!!errors[f.name]}
+              aria-describedby={
+                errors[f.name]
+                  ? f.name + '-error'
+                  : f.name === 'password'
+                    ? 'password-help'
+                    : undefined
+              }
+              {...register(f.name)}
+            />
+            {f.name === 'password' && (
+              <p id="password-help" className="mt-1 text-xs text-slate-600">
+                Minimal 8 karakter. Gunakan kata sandi yang unik.
+              </p>
+            )}
+            {errors[f.name] && (
+              <p id={f.name + '-error'} className="field-error">
+                {errors[f.name]?.message}
+              </p>
+            )}
+          </div>
+        ))}
+        {registerUser.isError && (
+          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">
+            {registerUser.error.message}
           </p>
-        </CardContent>
-      </Card>
-    </div>
+        )}
+        <Button type="submit" className="w-full" loading={registerUser.isPending}>
+          Buat akun
+        </Button>
+      </form>
+      <p className="mt-7 text-center text-sm text-slate-600">
+        Sudah punya akun?{' '}
+        <Link to="/login" className="font-semibold text-primary-700 underline underline-offset-4">
+          Masuk ke portal
+        </Link>
+      </p>
+    </AuthFrame>
   );
 }

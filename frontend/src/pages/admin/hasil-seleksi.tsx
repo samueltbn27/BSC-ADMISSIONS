@@ -1,3 +1,4 @@
+import { Modal } from '@/components/shared/modal';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -19,7 +20,8 @@ export default function AdminHasilSeleksi() {
 
   const queue = useQuery({
     queryKey: ['selection-queue'],
-    queryFn: () => api.get<{ applicants: ApplicantRow[] }>('/pendaftaran?status=selection_in_progress'),
+    queryFn: () =>
+      api.get<{ applicants: ApplicantRow[] }>('/pendaftaran?status=selection_in_progress'),
   });
 
   const invalidate = () => {
@@ -64,7 +66,7 @@ export default function AdminHasilSeleksi() {
       ) : (
         <Card>
           <CardContent className="p-0">
-            <div className="overflow-x-auto">
+            <div className="table-region" role="region" aria-label="Tabel data" tabIndex={0}>
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
@@ -76,7 +78,10 @@ export default function AdminHasilSeleksi() {
                 </thead>
                 <tbody>
                   {applicants.map((a) => (
-                    <tr key={a.application_id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+                    <tr
+                      key={a.application_id}
+                      className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                    >
                       <td className="px-4 py-3 font-medium text-slate-900">{a.full_name}</td>
                       <td className="px-4 py-3 text-slate-600">{a.registration_number}</td>
                       <td className="px-4 py-3 text-slate-600">{formatDate(a.created_at)}</td>
@@ -102,12 +107,18 @@ export default function AdminHasilSeleksi() {
       )}
 
       {selected && target && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setSelected(null)} />
-          <Card className="relative w-full max-w-lg">
+        <Modal
+          open={Boolean(selected)}
+          onClose={() => setSelected(null)}
+          title="Hasil seleksi"
+          className="max-w-lg max-h-[90dvh] overflow-y-auto p-0"
+        >
+          <div>
             <CardContent className="p-6">
               <h3 className="mb-1 text-base font-semibold text-slate-900">Hasil Seleksi</h3>
-              <p className="mb-4 text-sm text-slate-500">{target.full_name} · {target.registration_number}</p>
+              <p className="mb-4 text-sm text-slate-500">
+                {target.full_name} · {target.registration_number}
+              </p>
               <form
                 className="space-y-4"
                 onSubmit={(e) => {
@@ -122,7 +133,11 @@ export default function AdminHasilSeleksi() {
               >
                 <div>
                   <Label htmlFor="outcome">Keputusan</Label>
-                  <Select id="outcome" value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })}>
+                  <Select
+                    id="outcome"
+                    value={form.outcome}
+                    onChange={(e) => setForm({ ...form, outcome: e.target.value })}
+                  >
                     <option value="accepted">Diterima</option>
                     <option value="waitlisted">Cadangan</option>
                     <option value="rejected">Tidak Diterima</option>
@@ -130,14 +145,26 @@ export default function AdminHasilSeleksi() {
                 </div>
                 <div>
                   <Label htmlFor="note">Keterangan</Label>
-                  <Textarea id="note" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+                  <Textarea
+                    id="note"
+                    value={form.note}
+                    onChange={(e) => setForm({ ...form, note: e.target.value })}
+                  />
                 </div>
                 <div>
                   <Label htmlFor="announcementAt">Jadwal Pengumuman</Label>
-                  <Input id="announcementAt" type="datetime-local" value={form.announcementAt} onChange={(e) => setForm({ ...form, announcementAt: e.target.value })} required />
+                  <Input
+                    id="announcementAt"
+                    type="datetime-local"
+                    value={form.announcementAt}
+                    onChange={(e) => setForm({ ...form, announcementAt: e.target.value })}
+                    required
+                  />
                 </div>
                 <div className="flex flex-wrap justify-end gap-3 border-t border-slate-100 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setSelected(null)}>Batal</Button>
+                  <Button type="button" variant="outline" onClick={() => setSelected(null)}>
+                    Batal
+                  </Button>
                   <Button type="submit" variant="secondary" loading={save.isPending}>
                     <Save className="h-4 w-4" /> Simpan Draft
                   </Button>
@@ -151,8 +178,8 @@ export default function AdminHasilSeleksi() {
                 </div>
               </form>
             </CardContent>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
     </div>
   );

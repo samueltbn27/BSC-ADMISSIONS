@@ -1,3 +1,4 @@
+import { Modal } from '@/components/shared/modal';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -65,7 +66,7 @@ export default function AdminJurusan() {
 
       <Card>
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
+          <div className="table-region" role="region" aria-label="Tabel data" tabIndex={0}>
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
@@ -78,12 +79,21 @@ export default function AdminJurusan() {
               </thead>
               <tbody>
                 {majors.data!.majors.map((m) => (
-                  <tr key={m.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+                  <tr
+                    key={m.id}
+                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                  >
                     <td className="px-4 py-3 font-bold text-primary-800">{m.code}</td>
                     <td className="px-4 py-3 font-medium text-slate-900">{m.name}</td>
                     <td className="px-4 py-3 text-slate-600">{m.description ?? '-'}</td>
                     <td className="px-4 py-3">
-                      <Badge className={m.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}>
+                      <Badge
+                        className={
+                          m.is_active
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-slate-100 text-slate-600'
+                        }
+                      >
                         {m.is_active ? 'Aktif' : 'Nonaktif'}
                       </Badge>
                     </td>
@@ -92,7 +102,12 @@ export default function AdminJurusan() {
                         variant="outline"
                         size="sm"
                         onClick={() => {
-                          setValues({ code: m.code, name: m.name, description: m.description ?? '', is_active: m.is_active });
+                          setValues({
+                            code: m.code,
+                            name: m.name,
+                            description: m.description ?? '',
+                            is_active: m.is_active,
+                          });
                           setForm({ open: true, editing: m });
                         }}
                       >
@@ -108,9 +123,13 @@ export default function AdminJurusan() {
       </Card>
 
       {form.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setForm({ open: false, editing: null })} />
-          <Card className="relative w-full max-w-lg">
+        <Modal
+          open={form.open}
+          onClose={() => setForm({ open: false, editing: null })}
+          title="Program keahlian"
+          className="max-w-lg max-h-[90dvh] overflow-y-auto p-0"
+        >
+          <div>
             <CardContent className="p-6">
               <h3 className="mb-4 text-base font-semibold text-slate-900">
                 {form.editing ? 'Edit Jurusan' : 'Jurusan Baru'}
@@ -120,35 +139,67 @@ export default function AdminJurusan() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   const body = form.editing
-                    ? { name: values.name, description: values.description, isActive: values.is_active }
+                    ? {
+                        name: values.name,
+                        description: values.description,
+                        isActive: values.is_active,
+                      }
                     : values;
                   save.mutate(body);
                 }}
               >
                 <div>
                   <Label htmlFor="code">Kode</Label>
-                  <Input id="code" value={values.code} disabled={Boolean(form.editing)} onChange={(e) => setValues({ ...values, code: e.target.value.toUpperCase() })} required />
+                  <Input
+                    id="code"
+                    value={values.code}
+                    disabled={Boolean(form.editing)}
+                    onChange={(e) => setValues({ ...values, code: e.target.value.toUpperCase() })}
+                    required
+                  />
                 </div>
                 <div>
                   <Label htmlFor="name">Nama</Label>
-                  <Input id="name" value={values.name} onChange={(e) => setValues({ ...values, name: e.target.value })} required />
+                  <Input
+                    id="name"
+                    value={values.name}
+                    onChange={(e) => setValues({ ...values, name: e.target.value })}
+                    required
+                  />
                 </div>
                 <div>
                   <Label htmlFor="description">Deskripsi</Label>
-                  <Textarea id="description" value={values.description} onChange={(e) => setValues({ ...values, description: e.target.value })} />
+                  <Textarea
+                    id="description"
+                    value={values.description}
+                    onChange={(e) => setValues({ ...values, description: e.target.value })}
+                  />
                 </div>
                 <label className="flex items-center gap-2 text-sm text-slate-700">
-                  <input type="checkbox" checked={values.is_active} onChange={(e) => setValues({ ...values, is_active: e.target.checked })} className="h-4 w-4 rounded border-slate-300 text-primary-600" />
+                  <input
+                    type="checkbox"
+                    checked={values.is_active}
+                    onChange={(e) => setValues({ ...values, is_active: e.target.checked })}
+                    className="h-4 w-4 rounded border-slate-300 text-primary-600"
+                  />
                   Aktif (dapat dipilih pendaftar)
                 </label>
                 <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setForm({ open: false, editing: null })}>Batal</Button>
-                  <Button type="submit" loading={save.isPending}>Simpan</Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setForm({ open: false, editing: null })}
+                  >
+                    Batal
+                  </Button>
+                  <Button type="submit" loading={save.isPending}>
+                    Simpan
+                  </Button>
                 </div>
               </form>
             </CardContent>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
     </div>
   );

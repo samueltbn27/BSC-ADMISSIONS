@@ -1,0 +1,23 @@
+rules:
+  - id: no-shell-command-strings
+    languages: [python]
+    severity: ERROR
+    message: Use argument arrays and shell=False for subprocess.
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: no-dynamic-eval
+    languages: [typescript, javascript, python]
+    severity: ERROR
+    message: Dynamic code execution is outside the application contract.
+    pattern: eval(...)
+  - id: no-browser-token-storage
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Keep tokens in the backend; do not persist auth tokens in browser storage.
+    pattern-either:
+      - pattern: localStorage.setItem("token", ...)
+      - pattern: localStorage.setItem("access_token", ...)
+  - id: no-tls-validation-disable
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Verify server certificates with the configured local CA.
+    pattern: "{..., rejectUnauthorized: false, ...}"

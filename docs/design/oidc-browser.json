@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02",
+  "provider": "Keycloak 26.4.7",
+  "results": [
+    {
+      "role": "applicant",
+      "sso": "PASS",
+      "providerLogout": "PASS"
+    },
+    {
+      "role": "admin",
+      "sso": "PASS",
+      "providerLogout": "PASS"
+    }
+  ],
+  "committee": "PASS — included in browser-flow.json"
+}

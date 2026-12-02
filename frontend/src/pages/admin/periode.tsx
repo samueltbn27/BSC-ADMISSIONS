@@ -1,3 +1,4 @@
+import { Modal } from '@/components/shared/modal';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -62,7 +63,7 @@ export default function AdminPeriode() {
 
       <Card>
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
+          <div className="table-region" role="region" aria-label="Tabel data" tabIndex={0}>
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
@@ -76,13 +77,22 @@ export default function AdminPeriode() {
               </thead>
               <tbody>
                 {periods.data!.periods.map((p) => (
-                  <tr key={p.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+                  <tr
+                    key={p.id}
+                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                  >
                     <td className="px-4 py-3 font-medium text-slate-900">{p.name}</td>
                     <td className="px-4 py-3 text-slate-600">{p.academic_year}</td>
                     <td className="px-4 py-3 text-slate-600">{formatDate(p.opens_at, true)}</td>
                     <td className="px-4 py-3 text-slate-600">{formatDate(p.closes_at, true)}</td>
                     <td className="px-4 py-3">
-                      <Badge className={p.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}>
+                      <Badge
+                        className={
+                          p.is_active
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-slate-100 text-slate-600'
+                        }
+                      >
                         {p.is_active ? 'Aktif' : 'Nonaktif'}
                       </Badge>
                     </td>
@@ -114,9 +124,13 @@ export default function AdminPeriode() {
       </Card>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setOpen(false)} />
-          <Card className="relative w-full max-w-lg">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Periode pendaftaran"
+          className="max-w-lg max-h-[90dvh] overflow-y-auto p-0"
+        >
+          <div>
             <CardContent className="p-6">
               <h3 className="mb-4 text-base font-semibold text-slate-900">
                 {editing ? 'Edit Periode' : 'Periode Baru'}
@@ -137,34 +151,67 @@ export default function AdminPeriode() {
               >
                 <div>
                   <Label htmlFor="name">Nama Periode</Label>
-                  <Input id="name" placeholder="Gelombang 1" value={values.name} onChange={(e) => setValues({ ...values, name: e.target.value })} required />
+                  <Input
+                    id="name"
+                    placeholder="Gelombang 1"
+                    value={values.name}
+                    onChange={(e) => setValues({ ...values, name: e.target.value })}
+                    required
+                  />
                 </div>
                 <div>
                   <Label htmlFor="year">Tahun Ajaran</Label>
-                  <Input id="year" placeholder="2026/2027" value={values.academic_year} onChange={(e) => setValues({ ...values, academic_year: e.target.value })} required />
+                  <Input
+                    id="year"
+                    placeholder="2026/2027"
+                    value={values.academic_year}
+                    onChange={(e) => setValues({ ...values, academic_year: e.target.value })}
+                    required
+                  />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <Label htmlFor="opens">Dibuka</Label>
-                    <Input id="opens" type="datetime-local" value={values.opens_at} onChange={(e) => setValues({ ...values, opens_at: e.target.value })} required />
+                    <Input
+                      id="opens"
+                      type="datetime-local"
+                      value={values.opens_at}
+                      onChange={(e) => setValues({ ...values, opens_at: e.target.value })}
+                      required
+                    />
                   </div>
                   <div>
                     <Label htmlFor="closes">Ditutup</Label>
-                    <Input id="closes" type="datetime-local" value={values.closes_at} onChange={(e) => setValues({ ...values, closes_at: e.target.value })} required />
+                    <Input
+                      id="closes"
+                      type="datetime-local"
+                      value={values.closes_at}
+                      onChange={(e) => setValues({ ...values, closes_at: e.target.value })}
+                      required
+                    />
                   </div>
                 </div>
                 <label className="flex items-center gap-2 text-sm text-slate-700">
-                  <input type="checkbox" checked={values.is_active} onChange={(e) => setValues({ ...values, is_active: e.target.checked })} className="h-4 w-4 rounded border-slate-300 text-primary-600" />
+                  <input
+                    type="checkbox"
+                    checked={values.is_active}
+                    onChange={(e) => setValues({ ...values, is_active: e.target.checked })}
+                    className="h-4 w-4 rounded border-slate-300 text-primary-600"
+                  />
                   Aktifkan periode ini
                 </label>
                 <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setOpen(false)}>Batal</Button>
-                  <Button type="submit" loading={save.isPending}>Simpan</Button>
+                  <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                    Batal
+                  </Button>
+                  <Button type="submit" loading={save.isPending}>
+                    Simpan
+                  </Button>
                 </div>
               </form>
             </CardContent>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
     </div>
   );

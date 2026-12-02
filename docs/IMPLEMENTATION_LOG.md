@@ -1,5 +1,24 @@
 # Implementation Log
 
+## 2 December 2026 — post-merge integration and product redesign
+
+- Fetched remote and verified PR #1/#2 merged, main `81894a5`. Security `727ebe7` was still absent from main; created `feature/professional-ui-ux` from main and safely integrated the existing security branch in `d73a71f`. No main merge, force push or private database/key/account reset.
+- Implemented shared navy/slate tokens, public/auth/app shells, role navigation, native dialogs and accessible forms; redesigned public, student, committee and admin/audit pages with actual API data. Keycloak 26.4.7 theme preserves native auth and existing identities. Implementation commit: `bcca385`.
+- Actual browser review produced a baseline and three iterations. Fixed a real submitted-step DTO mismatch, expired upload handling, catalog retries and mobile wrapping. Initial JS bundle is about 311 kB; the previous large-chunk warning is resolved, two dependency annotation warnings remain.
+- Regression actually run: backend build + 44 tests (no skipped), frontend build, 84 SQL assertions on a unique scratch database, 5 Python tests, 9 CA-verified HTTPS checks. Browser: complete new-student-to-verification flow, SSO/logout for all roles, 132 route/width checks, 17 targeted interaction checks and 541 contrast samples. Scans and limits are recorded in [visual QA](design/VISUAL_QA_REPORT.md).
+- Versioned before/after screenshots, audit, design system, change log, sanitized browser records and [final recording guide](design/FINAL_DEMO_GUIDE.md). Local scanner logs/private data stay ignored. [Git delivery](design/GIT_DELIVERY.md) records actual push/PR status separately from local PASS results.
+- Remaining limits: scoped accessibility coverage; aggregate cap 100; explicit SSO provisioning; local development IdP/session/storage; no antivirus/CDR or independent audit export; external assessment/video still pending. Historical next actions below are not the current delivery state.
+
+## 2 December 2026 — UTS 2 security sprint
+
+- Fetch memverifikasi PR #2 OPEN/belum merged, main `233df9b`, Demo V1 `4bd52aa`. Branch `feature/uts2-security` dibuat dari Demo V1 untuk stacked review; tidak ada merge/force push.
+- Migration 004 additive menambah explicit external identity links dan append-only security events; migration 001–003 dipertahankan. Policy terpusat melengkapi fungsi SQL existing dengan atribut owner/status.
+- Keycloak 26.4.7 lokal nyata, OAuth code+PKCE/OIDC via openid-client, role DB authoritative; HTTPS app/provider dan PG TLS; dokumen AES-GCM, private local key, offline conversion; admin audit viewer aktual.
+- Ditemukan dan diperbaiki redirect logout SSO yang tertimpa, certificate AKI strict verification, explicit GCM tag length dan JSX parser warnings. Triage scanner tidak disamakan dengan zero risk.
+- Verifikasi terbaru: 44 backend tests (DB/security opt-in aktif, termasuk tiga test audit fail-closed/minimization), 84 SQL assertions beserta migration guards, 4 Python tests, build/typecheck, SCA nol, custom/community Semgrep, Gitleaks, bounded HTTPS DAST dan browser ketiga role. Bukti/limit pada `security/SECURITY_TEST_RESULTS.md`.
+- Source kebutuhan, backlog, DFD/STRIDE/risk, matrix authorization, encryption/audit, RoE/assessment, findings/remediation dan script rekaman tersedia dari `security/UTS2_SECURITY_MASTER_GUIDE.md`.
+- Kolaborasi mitra dan rekaman aktual belum dilaksanakan: PENDING EXTERNAL EXECUTION. Pipeline remote mempunyai status terpisah pada delivery/PR; review implementer bukan approval anggota tim.
+
 ## 2 December 2026 — continuation audit
 
 - Confirmed `/Users/hoesnicodes/Developer/BSCAdmission` was empty and had no `.git` directory.

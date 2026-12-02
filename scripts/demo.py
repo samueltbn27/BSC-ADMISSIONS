@@ -44,7 +44,7 @@ def sql(statement, env, database='postgres'):
 
 def private_write(path, content):
     # Open with restricted mode from the first byte (including credentials).
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
     os.fchmod(fd, 0o600)
     with os.fdopen(fd, 'w') as stream:
         stream.write(content)
@@ -70,9 +70,10 @@ def main():
     env['PATH'] = str(Path(binary('psql')).parent) + os.pathsep + env['PATH']
     pgdata = LOCAL / 'pgdata'
     if args.command in ['setup', 'reset']:
-        with socket.socket() as sock:
-            if sock.connect_ex(('127.0.0.1', 4000)) == 0:
-                raise RuntimeError('Hentikan backend port 4000 sebelum setup/reset agar sesi lama berakhir.')
+        for backend_port in (4000, 4443):
+            with socket.socket() as sock:
+                if sock.connect_ex(('127.0.0.1', backend_port)) == 0:
+                    raise RuntimeError(f'Hentikan backend port {backend_port} sebelum setup/reset agar sesi lama berakhir.')
     if not MARKER.exists():
         if args.command != 'setup' or pgdata.exists() or (ROOT / 'backend/.env').exists():
             raise RuntimeError('Jalankan setup pada folder baru; menolak menimpa cluster atau .env existing.')

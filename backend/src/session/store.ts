@@ -7,6 +7,7 @@ export interface SessionUser {
   id: string;
   email: string;
   role: Role;
+  oidc?: boolean;
 }
 
 interface SessionRecord extends SessionUser {

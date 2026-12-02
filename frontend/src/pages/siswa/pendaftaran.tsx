@@ -1,12 +1,13 @@
+import { Modal } from '@/components/shared/modal';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { ArrowLeft, Plus } from 'lucide-react';
 import { api } from '@/lib/api';
-import { formatDate } from '@/lib/utils';
-import type { ApplicationDetail, Catalog } from '@/types';
-import { Button } from '@/components/ui/button';
+import { formatDate, STATUS_LABEL } from '@/lib/utils';
+import type { ApplicationDetail, ApplicationSummary, Catalog } from '@/types';
+import { Button, buttonStyles } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -28,7 +29,7 @@ function List() {
 
   const applications = useQuery({
     queryKey: ['applications', 'me'],
-    queryFn: () => api.get<{ applications: ApplicationDetail['application'][] }>('/pendaftaran/me'),
+    queryFn: () => api.get<{ applications: ApplicationSummary[] }>('/pendaftaran/me'),
   });
 
   const catalog = useQuery({
@@ -54,8 +55,16 @@ function List() {
   );
   const activeMajors = (catalog.data?.majors ?? []).filter((m) => m.is_active);
 
-  if (applications.isLoading) return <LoadingState />;
-  if (applications.isError) return <ErrorState onRetry={() => applications.refetch()} />;
+  if (applications.isLoading || catalog.isLoading) return <LoadingState />;
+  if (applications.isError || catalog.isError)
+    return (
+      <ErrorState
+        onRetry={() => {
+          applications.refetch();
+          catalog.refetch();
+        }}
+      />
+    );
 
   return (
     <div>
@@ -82,7 +91,11 @@ function List() {
                 </div>
                 <div className="flex items-center gap-3">
                   <StatusBadge status={app.status} />
-                  <Button variant="outline" size="sm" onClick={() => navigate(`/siswa/pendaftaran/${app.id}`)}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => navigate(`/siswa/pendaftaran/${app.id}`)}
+                  >
                     Kelola
                   </Button>
                 </div>
@@ -93,9 +106,13 @@ function List() {
       )}
 
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setShowCreate(false)} />
-          <Card className="relative w-full max-w-md">
+        <Modal
+          open={showCreate}
+          onClose={() => setShowCreate(false)}
+          title="Pendaftaran baru"
+          className="max-w-lg max-h-[90dvh] overflow-y-auto p-0"
+        >
+          <div>
             <CardHeader>
               <CardTitle>Pendaftaran Baru</CardTitle>
             </CardHeader>
@@ -118,10 +135,15 @@ function List() {
                 >
                   <div>
                     <Label htmlFor="periodId">Periode</Label>
-                    <Select id="periodId" name="periodId" required defaultValue={activePeriods[0]?.id}>
+                    <Select
+                      id="periodId"
+                      name="periodId"
+                      required
+                      defaultValue={activePeriods[0]?.id}
+                    >
                       {activePeriods.map((p) => (
                         <option key={p.id} value={p.id}>
-                          {p.name} - {p.academic_year}
+                          Tahun ajaran {p.academic_year}
                         </option>
                       ))}
                     </Select>
@@ -137,14 +159,18 @@ function List() {
                     </Select>
                   </div>
                   <div className="flex justify-end gap-3">
-                    <Button type="button" variant="outline" onClick={() => setShowCreate(false)}>Batal</Button>
-                    <Button type="submit" loading={create.isPending}>Buat Draft</Button>
+                    <Button type="button" variant="outline" onClick={() => setShowCreate(false)}>
+                      Batal
+                    </Button>
+                    <Button type="submit" loading={create.isPending}>
+                      Buat Draft
+                    </Button>
                   </div>
                 </form>
               )}
             </CardContent>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
     </div>
   );
@@ -154,6 +180,7 @@ function Detail({ id }: { id: string }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [withdrawOpen, setWithdrawOpen] = useState(false);
+  const [submitOpen, setSubmitOpen] = useState(false);
 
   const application = useQuery({
     queryKey: ['applications', id],
@@ -178,7 +205,9 @@ function Detail({ id }: { id: string }) {
     mutationFn: () => api.post(`/pendaftaran/${id}/submit`),
     onSuccess: () => {
       toast.success('Pendaftaran dikirim untuk diverifikasi');
+      setSubmitOpen(false);
       queryClient.invalidateQueries({ queryKey: ['applications', id] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
     onError: (err) => toast.error(err.message),
   });
@@ -193,27 +222,43 @@ function Detail({ id }: { id: string }) {
     onError: (err) => toast.error(err.message),
   });
 
-  if (application.isLoading) return <LoadingState />;
-  if (application.isError) return <ErrorState onRetry={() => application.refetch()} />;
+  if (application.isLoading || catalog.isLoading) return <LoadingState />;
+  if (application.isError || catalog.isError)
+    return (
+      <ErrorState
+        onRetry={() => {
+          application.refetch();
+          catalog.refetch();
+        }}
+      />
+    );
 
   const detail = application.data!;
-  const editable = detail.application.status === 'draft' || detail.application.status === 'correction_requested';
+  const editable =
+    detail.application.status === 'draft' || detail.application.status === 'correction_requested';
   const activeMajors = (catalog.data?.majors ?? []).filter((m) => m.is_active);
 
   return (
     <div>
-      <Button variant="ghost" size="sm" className="mb-4 -ml-2" onClick={() => navigate('/siswa/pendaftaran')}>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="mb-4 -ml-2"
+        onClick={() => navigate('/siswa/pendaftaran')}
+      >
         <ArrowLeft className="h-4 w-4" /> Kembali
       </Button>
       <PageHeader
-        title={detail.application.registration_number}
-        description={`Dibuat ${formatDate(detail.application.created_at)}`}
+        title="Detail pendaftaran"
+        description={`${detail.application.registration_number} · Dibuat ${formatDate(detail.application.created_at)}`}
         action={<StatusBadge status={detail.application.status} />}
       />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
-          <CardHeader><CardTitle>Periode & Jurusan</CardTitle></CardHeader>
+          <CardHeader>
+            <CardTitle>Periode &amp; Jurusan</CardTitle>
+          </CardHeader>
           <CardContent className="space-y-4">
             <div>
               <Label htmlFor="majorId">Jurusan</Label>
@@ -232,7 +277,7 @@ function Detail({ id }: { id: string }) {
             </div>
             {editable ? (
               <div className="flex flex-wrap gap-3">
-                <Button onClick={() => submit.mutate()} loading={submit.isPending}>
+                <Button onClick={() => setSubmitOpen(true)} loading={submit.isPending}>
                   Kirim Pendaftaran
                 </Button>
                 <Button variant="outline" onClick={() => setWithdrawOpen(true)}>
@@ -247,31 +292,60 @@ function Detail({ id }: { id: string }) {
             <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 text-sm">
               <div>
                 <p className="text-xs text-slate-500">Status</p>
-                <p className="font-medium text-slate-800">{detail.application.status}</p>
+                <p className="font-medium text-slate-800">
+                  {STATUS_LABEL[detail.application.status]}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Dikirim</p>
-                <p className="font-medium text-slate-800">{formatDate(detail.application.submitted_at, true)}</p>
+                <p className="font-medium text-slate-800">
+                  {formatDate(detail.application.submitted_at, true)}
+                </p>
               </div>
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader><CardTitle>Aksi Lanjutan</CardTitle></CardHeader>
+          <CardHeader>
+            <CardTitle>Aksi Lanjutan</CardTitle>
+          </CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-xs leading-5 text-slate-500">Pilihan jurusan disimpan sebagai draft. Lengkapi biodata dan dokumen wajib sebelum mengirim.</p>
-            <Link to="/siswa/biodata" className="block"><Button variant="outline" className="w-full">Lengkapi Formulir Biodata</Button></Link>
-            <Link to={`/siswa/dokumen?app=${id}`} className="block">
-              <Button variant="secondary" className="w-full">Kelola Dokumen</Button>
+            <p className="text-xs leading-5 text-slate-500">
+              Pilihan jurusan disimpan sebagai draft. Lengkapi biodata dan dokumen wajib sebelum
+              mengirim.
+            </p>
+            <Link to="/siswa/biodata" className={buttonStyles('outline', 'md', 'block w-full')}>
+              {' '}
+              Lengkapi Formulir Biodata{' '}
             </Link>
-            <Link to={`/siswa/status?app=${id}`} className="block">
-              <Button variant="outline" className="w-full">Lihat Status & Riwayat</Button>
+            <Link
+              to={`/siswa/dokumen?app=${id}`}
+              className={buttonStyles('secondary', 'md', 'block w-full')}
+            >
+              {' '}
+              Kelola Dokumen{' '}
+            </Link>
+            <Link
+              to={`/siswa/status?app=${id}`}
+              className={buttonStyles('outline', 'md', 'block w-full')}
+            >
+              {' '}
+              Lihat Status &amp; Riwayat{' '}
             </Link>
           </CardContent>
         </Card>
       </div>
 
+      <ConfirmDialog
+        open={submitOpen}
+        title="Kirim pendaftaran untuk diperiksa?"
+        description="Pastikan biodata, jurusan dan dokumen wajib sudah lengkap. Perubahan dapat dilakukan kembali jika panitia meminta perbaikan."
+        confirmLabel="Kirim pendaftaran"
+        loading={submit.isPending}
+        onConfirm={() => submit.mutate()}
+        onCancel={() => setSubmitOpen(false)}
+      />
       <ConfirmDialog
         open={withdrawOpen}
         title="Tarik pendaftaran ini?"

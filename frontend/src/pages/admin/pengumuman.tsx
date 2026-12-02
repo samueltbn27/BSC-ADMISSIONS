@@ -1,3 +1,4 @@
+import { Modal } from '@/components/shared/modal';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -32,7 +33,9 @@ export default function AdminPengumuman() {
 
   const save = useMutation({
     mutationFn: (body: any) =>
-      editing ? api.patch(`/admin/pengumuman/${editing.id}`, body) : api.post('/admin/pengumuman', body),
+      editing
+        ? api.patch(`/admin/pengumuman/${editing.id}`, body)
+        : api.post('/admin/pengumuman', body),
     onSuccess: () => {
       toast.success(editing ? 'Pengumuman diperbarui' : 'Pengumuman dibuat');
       setOpen(false);
@@ -82,13 +85,21 @@ export default function AdminPengumuman() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-3">
                     <h3 className="font-medium text-slate-900">{a.title}</h3>
-                    <Badge className={a.is_published ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}>
+                    <Badge
+                      className={
+                        a.is_published
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-slate-100 text-slate-600'
+                      }
+                    >
                       {a.is_published ? 'Terbit' : 'Draft'}
                     </Badge>
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-slate-500">{a.body}</p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    {a.published_at ? `Terbit ${formatDate(a.published_at, true)}` : `Diperbarui ${formatDate(a.updated_at, true)}`}
+                  <p className="mt-1 text-xs text-slate-500">
+                    {a.published_at
+                      ? `Terbit ${formatDate(a.published_at, true)}`
+                      : `Diperbarui ${formatDate(a.updated_at, true)}`}
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -114,9 +125,13 @@ export default function AdminPengumuman() {
       )}
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setOpen(false)} />
-          <Card className="relative w-full max-w-lg">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Pengumuman"
+          className="max-w-lg max-h-[90dvh] overflow-y-auto p-0"
+        >
+          <div>
             <CardContent className="p-6">
               <h3 className="mb-4 text-base font-semibold text-slate-900">
                 {editing ? 'Edit Pengumuman' : 'Pengumuman Baru'}
@@ -130,24 +145,43 @@ export default function AdminPengumuman() {
               >
                 <div>
                   <Label htmlFor="title">Judul</Label>
-                  <Input id="title" value={values.title} onChange={(e) => setValues({ ...values, title: e.target.value })} required />
+                  <Input
+                    id="title"
+                    value={values.title}
+                    onChange={(e) => setValues({ ...values, title: e.target.value })}
+                    required
+                  />
                 </div>
                 <div>
                   <Label htmlFor="body">Isi</Label>
-                  <Textarea id="body" value={values.body} onChange={(e) => setValues({ ...values, body: e.target.value })} required />
+                  <Textarea
+                    id="body"
+                    value={values.body}
+                    onChange={(e) => setValues({ ...values, body: e.target.value })}
+                    required
+                  />
                 </div>
                 <label className="flex items-center gap-2 text-sm text-slate-700">
-                  <input type="checkbox" checked={values.publish} onChange={(e) => setValues({ ...values, publish: e.target.checked })} className="h-4 w-4 rounded border-slate-300 text-primary-600" />
+                  <input
+                    type="checkbox"
+                    checked={values.publish}
+                    onChange={(e) => setValues({ ...values, publish: e.target.checked })}
+                    className="h-4 w-4 rounded border-slate-300 text-primary-600"
+                  />
                   Publikasikan sekarang
                 </label>
                 <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setOpen(false)}>Batal</Button>
-                  <Button type="submit" loading={save.isPending}>Simpan</Button>
+                  <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                    Batal
+                  </Button>
+                  <Button type="submit" loading={save.isPending}>
+                    Simpan
+                  </Button>
                 </div>
               </form>
             </CardContent>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
 
       <ConfirmDialog

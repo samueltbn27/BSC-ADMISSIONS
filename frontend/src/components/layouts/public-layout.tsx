@@ -1,154 +1,154 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { GraduationCap, LogIn, Menu, UserPlus, X } from 'lucide-react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
-import { Button } from '@/components/ui/button';
+import { Button, buttonStyles } from '@/components/ui/button';
+import { Brand, EnvironmentNotice } from '@/components/shared/brand';
+import { Modal } from '@/components/shared/modal';
 
 const NAV = [
   { to: '/', label: 'Beranda', end: true },
-  { to: '/jurusan', label: 'Jurusan' },
-  { to: '/alur-pendaftaran', label: 'Alur PPDB' },
-  { to: '/persyaratan', label: 'Persyaratan' },
+  { to: '/jadwal', label: 'Informasi pendaftaran' },
+  { to: '/alur-pendaftaran', label: 'Alur pendaftaran' },
+  { to: '/faq', label: 'FAQ' },
 ];
-
 export function PublicLayout() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
-
-  return (
-    <div className="flex min-h-screen flex-col">
-      <div className="bg-primary-950 px-4 py-2 text-center text-xs tracking-wide text-blue-100">DEMO AKADEMIK V1 · UTS Manajemen Proyek · Gunakan data dan dokumen sintetis</div>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-900">
-              <GraduationCap className="h-5 w-5 text-white" />
-            </div>
-            <div className="leading-tight">
-              <p className="text-sm font-bold text-primary-900">BSC Admissions</p>
-              <p className="text-xs text-slate-500">SMK Bina Sarana Cendekia</p>
-            </div>
+  const { pathname } = useLocation();
+  const auth = ['/login', '/register'].includes(pathname);
+  const actions = (
+    <>
+      {user ? (
+        <Link to="/dashboard" className={buttonStyles()}>
+          Buka portal
+        </Link>
+      ) : (
+        <>
+          <Link to="/login" className={buttonStyles('ghost')}>
+            Masuk
           </Link>
-
-          <nav className="hidden items-center gap-1 lg:flex">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    isActive ? 'bg-primary-50 text-primary-900' : 'text-slate-600 hover:bg-slate-100'
-                  )
-                }
+          <Link to="/register" className={buttonStyles()}>
+            Daftar
+          </Link>
+        </>
+      )}
+    </>
+  );
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <a href="#main-content" className="skip-link">
+        Lewati ke konten
+      </a>
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+        <div className="container-page flex h-20 items-center justify-between gap-5">
+          <Brand />
+          {auth ? (
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-600"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Kembali ke beranda
+            </Link>
+          ) : (
+            <>
+              <nav aria-label="Navigasi utama" className="hidden items-center gap-6 lg:flex">
+                {NAV.map((i) => (
+                  <NavLink
+                    key={i.to}
+                    to={i.to}
+                    end={i.end}
+                    className={({ isActive }) =>
+                      cn(
+                        'py-3 text-sm font-medium',
+                        isActive
+                          ? 'text-primary-900 underline decoration-primary-600 underline-offset-8'
+                          : 'text-slate-600 hover:text-primary-900'
+                      )
+                    }
+                  >
+                    {i.label}
+                  </NavLink>
+                ))}
+              </nav>
+              <div className="hidden items-center gap-2 lg:flex">{actions}</div>
+              <Button
+                variant="ghost"
+                className="lg:hidden"
+                aria-label="Buka navigasi"
+                aria-expanded={open}
+                onClick={() => setOpen(true)}
               >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="hidden items-center gap-2 lg:flex">
-            {user ? (
-              <Link to="/dashboard">
-                <Button size="sm">Dashboard</Button>
-              </Link>
-            ) : (
-              <>
-                <Link to="/login">
-                  <Button variant="outline" size="sm">
-                    <LogIn className="h-4 w-4" /> Masuk
-                  </Button>
-                </Link>
-                <Link to="/register">
-                  <Button size="sm">
-                    <UserPlus className="h-4 w-4" /> Daftar
-                  </Button>
-                </Link>
-              </>
-            )}
-          </div>
-
-          <button
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+                <Menu className="h-5 w-5" />
+              </Button>
+            </>
+          )}
         </div>
-
-        {open && (
-          <div className="border-t border-slate-100 bg-white px-4 pb-4 lg:hidden">
-            <nav className="flex flex-col gap-1 pt-2">
-              {NAV.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      'rounded-lg px-3 py-2 text-sm font-medium',
-                      isActive ? 'bg-primary-50 text-primary-900' : 'text-slate-600'
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <div className="mt-2 flex gap-2 border-t border-slate-100 pt-3">
-                {user ? (
-                  <Link to="/dashboard" className="flex-1">
-                    <Button className="w-full" size="sm">Dashboard</Button>
-                  </Link>
-                ) : (
-                  <>
-                    <Link to="/login" className="flex-1">
-                      <Button variant="outline" className="w-full" size="sm">Masuk</Button>
-                    </Link>
-                    <Link to="/register" className="flex-1">
-                      <Button className="w-full" size="sm">Daftar</Button>
-                    </Link>
-                  </>
-                )}
-              </div>
-            </nav>
-          </div>
-        )}
       </header>
-
-      <main className="flex-1">
+      <Modal open={open} onClose={() => setOpen(false)} title="Navigasi utama">
+        <div className="mb-6 flex items-center justify-between">
+          <Brand compact />
+          <Button variant="ghost" onClick={() => setOpen(false)} aria-label="Tutup navigasi">
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
+        <nav
+          aria-label="Navigasi seluler"
+          className="flex flex-col gap-2"
+          onClick={() => setOpen(false)}
+        >
+          {NAV.map((i) => (
+            <Link key={i.to} to={i.to} className="rounded-lg px-3 py-3 text-primary-900">
+              {i.label}
+            </Link>
+          ))}
+          <div className="mt-4 flex gap-3 border-t border-slate-200 pt-5">{actions}</div>
+        </nav>
+      </Modal>
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
-
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-8">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row">
-            <div>
-              <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-900">
-                  <GraduationCap className="h-4 w-4 text-white" />
-                </div>
-                <p className="text-sm font-bold text-primary-900">SMK Bina Sarana Cendekia</p>
+      {auth ? (
+        <footer className="container-page text-center">
+          <EnvironmentNotice />
+        </footer>
+      ) : (
+        <footer className="bg-primary-950 text-white">
+          <div className="container-page py-12">
+            <div className="grid gap-9 md:grid-cols-[2fr_1fr_1fr]">
+              <div>
+                <p className="text-xl font-semibold">BSC Admissions</p>
+                <p className="mt-3 text-sm text-slate-300">
+                  Sistem Penerimaan Murid Baru
+                  <br />
+                  SMK Bina Sarana Cendekia
+                </p>
               </div>
-              <p className="mt-2 max-w-md text-sm text-slate-500">
-                Prototype akademik Sistem Penerimaan Murid Baru. Jadwal, data, dan berkas pada demo merupakan contoh sintetis.
-              </p>
+              <nav
+                aria-label="Informasi penerimaan"
+                className="flex flex-col gap-3 text-sm text-slate-200"
+              >
+                <Link to="/profil-sekolah">Informasi penerimaan</Link>
+                <Link to="/jurusan">Program keahlian</Link>
+                <Link to="/jadwal">Periode pendaftaran</Link>
+              </nav>
+              <nav aria-label="Bantuan" className="flex flex-col gap-3 text-sm text-slate-200">
+                <Link to="/persyaratan">Persyaratan</Link>
+                <Link to="/pengumuman">Pengumuman</Link>
+                <Link to="/faq">Pusat bantuan</Link>
+              </nav>
             </div>
-            <div className="flex flex-col gap-2 text-sm text-slate-500">
-              <p className="font-medium text-slate-700">Tautan</p>
-              <Link to="/jurusan" className="hover:text-primary-700">Program Keahlian</Link>
-              <Link to="/alur-pendaftaran" className="hover:text-primary-700">Alur Pendaftaran</Link>
-              <Link to="/jadwal" className="hover:text-primary-700">Jadwal PPDB</Link>
+            <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-slate-300">
+              <span>© {new Date().getFullYear()} BSC Admissions</span>
+              <div className="[&_p]:text-slate-300">
+                <EnvironmentNotice />
+              </div>
             </div>
           </div>
-          <div className="mt-6 border-t border-slate-100 pt-4 text-center text-xs text-slate-400">
-            © {new Date().getFullYear()} BSC Admissions · Proyek akademik enam mahasiswa · Demo V1
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }

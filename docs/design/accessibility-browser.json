@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-02",
+  "checks": [
+    {
+      "case": "navigation dialog focus",
+      "pass": true
+    },
+    {
+      "case": "Escape closes and restores focus",
+      "pass": true
+    },
+    {
+      "case": "reduced motion",
+      "pass": true
+    },
+    {
+      "case": "inline required login fields",
+      "pass": true
+    },
+    {
+      "case": "invalid login error shown",
+      "pass": true
+    },
+    {
+      "case": "Indonesian inline phone validation",
+      "pass": true
+    },
+    {
+      "case": "invalid file feedback",
+      "pass": true
+    },
+    {
+      "case": "expired upload session redirects to login",
+      "pass": true
+    },
+    {
+      "case": "verified progress all 5 stages",
+      "viewport": 1440,
+      "pass": true
+    },
+    {
+      "case": "verified progress all 5 stages",
+      "viewport": 1024,
+      "pass": true
+    },
+    {
+      "case": "verified progress all 5 stages",
+      "viewport": 768,
+      "pass": true
+    },
+    {
+      "case": "verified progress all 5 stages",
+      "viewport": 390,
+      "pass": true
+    },
+    {
+      "case": "wrong role page",
+      "pass": true
+    },
+    {
+      "case": "Keycloak no page overflow",
+      "viewport": 1440,
+      "pass": true
+    },
+    {
+      "case": "Keycloak no page overflow",
+      "viewport": 1024,
+      "pass": true
+    },
+    {
+      "case": "Keycloak no page overflow",
+      "viewport": 768,
+      "pass": true
+    },
+    {
+      "case": "Keycloak no page overflow",
+      "viewport": 390,
+      "pass": true
+    }
+  ],
+  "contrast": [
+    {
+      "name": "public home",
+      "sampled": 97,
+      "failures": []
+    },
+    {
+      "name": "login",
+      "sampled": 17,
+      "failures": []
+    },
+    {
+      "name": "applicant dashboard",
+      "sampled": 36,
+      "failures": []
+    },
+    {
+      "name": "committee dashboard",
+      "sampled": 61,
+      "failures": []
+    },
+    {
+      "name": "admin dashboard",
+      "sampled": 40,
+      "failures": []
+    },
+    {
+      "name": "admin audit",
+      "sampled": 286,
+      "failures": []
+    },
+    {
+      "name": "Keycloak",
+      "sampled": 4,
+      "failures": []
+    }
+  ],
+  "limit": "Targeted browser checks; not full WCAG or screen reader certification."
+}

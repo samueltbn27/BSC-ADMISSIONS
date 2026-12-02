@@ -65,6 +65,9 @@ export interface ApplicationSummary {
   major_id: number;
   status: ApplicationStatus;
   created_at: string;
+}
+
+export interface ApplicationRecord extends ApplicationSummary {
   submitted_at: string | null;
 }
 
@@ -106,7 +109,7 @@ export interface SelectionResult {
 }
 
 export interface ApplicationDetail {
-  application: ApplicationSummary;
+  application: ApplicationRecord;
   profile: Profile;
   documents: ApplicationDoc[];
   history: StatusHistory[];

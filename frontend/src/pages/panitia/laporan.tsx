@@ -18,14 +18,23 @@ export default function PanitiaLaporan() {
 
   return (
     <div>
-      <PageHeader title="Laporan" description="Rekapitulasi jumlah pendaftar berdasarkan status." />
+      <PageHeader
+        title="Laporan penerimaan"
+        description="Rekap status hingga 100 pendaftar terbaru."
+      />
 
       <Card className="max-w-2xl">
         <CardContent className="p-6">
           <div className="space-y-3">
             {Object.entries(counts).map(([status, count]) => (
-              <div key={status} className="flex items-center justify-between border-b border-slate-100 pb-3 last:border-0">
-                <span className="text-sm text-slate-700">{STATUS_LABEL[status] ?? status}</span>
+              <div
+                key={status}
+                className="flex items-center justify-between border-b border-slate-100 pb-3 last:border-0"
+              >
+                <span className="text-sm text-slate-700">
+                  {STATUS_LABEL[status] ??
+                    (status === 'belum_ada_aplikasi' ? 'Belum mendaftar' : status)}
+                </span>
                 <span className="font-semibold text-slate-900">{count}</span>
               </div>
             ))}

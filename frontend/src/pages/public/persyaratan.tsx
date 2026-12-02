@@ -28,8 +28,9 @@ export default function Persyaratan() {
       <div className="mb-6 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
         <Info className="mt-0.5 h-5 w-5 shrink-0" />
         <p>
-          Dokumen diunggah dalam format <strong>PDF, JPG, atau PNG</strong>. Pastikan berkas terbaca jelas
-          dan ukurannya sesuai ketentuan. Dokumen dapat diganti sebelum diverifikasi panitia.
+          Dokumen diunggah dalam format <strong>PDF, JPG, atau PNG</strong>. Pastikan berkas terbaca
+          jelas dan ukurannya sesuai ketentuan. Dokumen dapat diganti saat status Draft atau Perlu
+          Perbaikan.
         </p>
       </div>
 
@@ -44,16 +45,25 @@ export default function Persyaratan() {
                   </div>
                   <div>
                     <h2 className="font-semibold text-slate-900">{type.name}</h2>
-                    <p className="text-xs text-slate-500">Batas {formatBytes(type.max_size_bytes)}</p>
+                    <p className="text-xs text-slate-500">
+                      Batas {formatBytes(type.max_size_bytes)}
+                    </p>
                   </div>
                 </div>
-                <Badge className={type.is_required ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-600'}>
+                <Badge
+                  className={
+                    type.is_required ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-600'
+                  }
+                >
                   {type.is_required ? 'Wajib' : 'Opsional'}
                 </Badge>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {type.allowed_mime_types.map((m) => (
-                  <span key={m} className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">
+                  <span
+                    key={m}
+                    className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600"
+                  >
                     {m === 'application/pdf' ? 'PDF' : m === 'image/jpeg' ? 'JPG' : 'PNG'}
                   </span>
                 ))}

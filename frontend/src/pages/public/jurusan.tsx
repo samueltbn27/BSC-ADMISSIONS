@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { api } from '@/lib/api';
 import type { Catalog } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
+import { buttonStyles } from '@/components/ui/button';
 import { ErrorState, LoadingState } from '@/components/shared/states';
 
 export default function Jurusan() {
@@ -15,31 +16,32 @@ export default function Jurusan() {
   if (catalog.isError) return <ErrorState onRetry={() => catalog.refetch()} />;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-slate-900">Program Keahlian</h1>
-        <p className="mt-2 text-slate-500">Pilih program keahlian yang sesuai minat dan bakatmu</p>
-      </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        {catalog.data!.majors.map((major) => (
-          <Card key={major.id}>
-            <CardContent className="flex gap-4 p-6">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50">
-                <GraduationCap className="h-6 w-6 text-primary-800" />
-              </div>
+    <div className="container-page section-space">
+      <h1 className="section-title">Program keahlian</h1>
+      <p className="mt-4 max-w-xl leading-7 text-slate-600">
+        Kenali pilihan yang tersedia dan tentukan bidang yang ingin Anda pelajari.
+      </p>
+      <div className="mb-10 mt-10 border-t border-slate-200">
+        {catalog
+          .data!.majors.filter((m) => m.is_active)
+          .map((m, i) => (
+            <section
+              key={m.id}
+              className="grid gap-3 border-b border-slate-200 py-8 sm:grid-cols-[70px_1fr_110px] sm:gap-6"
+            >
+              <span className="text-sm text-slate-500">{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <div className="flex items-center gap-3">
-                  <h2 className="font-semibold text-slate-900">{major.name}</h2>
-                  <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-bold text-primary-800">
-                    {major.code}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm text-slate-500">{major.description}</p>
+                <h2 className="text-2xl font-semibold text-primary-950">{m.name}</h2>
+                {m.description && <p className="mt-3 max-w-2xl text-slate-600">{m.description}</p>}
               </div>
-            </CardContent>
-          </Card>
-        ))}
+              <span className="text-sm font-semibold text-primary-700">{m.code}</span>
+            </section>
+          ))}
       </div>
+      <Link to="/register" className={buttonStyles()}>
+        Mulai Pendaftaran
+        <ArrowRight className="h-4 w-4" />
+      </Link>
     </div>
   );
 }

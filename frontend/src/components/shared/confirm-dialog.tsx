@@ -1,6 +1,5 @@
-import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
+import { Modal } from './modal';
 interface ConfirmDialogProps {
   open: boolean;
   title: string;
@@ -12,7 +11,6 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
 }
-
 export function ConfirmDialog({
   open,
   title,
@@ -24,29 +22,24 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-slate-900/50" onClick={onCancel} />
-      <div className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-        <div className="flex items-start gap-3">
-          <div className="rounded-full bg-red-50 p-2">
-            <AlertTriangle className="h-5 w-5 text-red-500" />
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-            {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
-          </div>
-        </div>
-        <div className="mt-6 flex justify-end gap-3">
-          <Button variant="outline" onClick={onCancel} disabled={loading}>
-            {cancelLabel}
-          </Button>
-          <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} loading={loading}>
-            {confirmLabel}
-          </Button>
-        </div>
+    <Modal
+      open={open}
+      onClose={() => {
+        if (!loading) onCancel();
+      }}
+      title={title}
+    >
+      <h2 className="text-xl font-semibold">{title}</h2>
+      {description && <p className="mt-3 text-sm leading-6 text-slate-600">{description}</p>}
+      <div className="mt-7 flex flex-wrap justify-end gap-3">
+        <Button autoFocus variant="outline" onClick={onCancel} disabled={loading}>
+          {cancelLabel}
+        </Button>
+        <Button variant={danger ? 'danger' : 'primary'} loading={loading} onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
       </div>
-    </div>
+    </Modal>
   );
 }

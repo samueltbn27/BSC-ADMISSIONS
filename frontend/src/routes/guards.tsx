@@ -1,4 +1,5 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
+import { buttonStyles } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { LoadingState } from '@/components/shared/states';
 import type { Role } from '@/types';
@@ -25,7 +26,18 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 export function RoleRoute({ roles, children }: { roles: Role[]; children: React.ReactNode }) {
   const { user } = useAuth();
   if (!user || !roles.includes(user.role)) {
-    return <Navigate to={user ? '/404' : '/login'} replace />;
+    return user ? (
+      <main className="container-page flex min-h-screen max-w-xl flex-col items-start justify-center gap-5">
+        <p className="text-sm font-semibold text-primary-700">Akses terbatas</p>
+        <h1 className="text-3xl">Halaman ini tidak tersedia untuk akun Anda.</h1>
+        <p className="text-slate-600">Kembali ke portal sesuai peran akun untuk melanjutkan.</p>
+        <Link to="/dashboard" className={buttonStyles()}>
+          Kembali ke portal
+        </Link>
+      </main>
+    ) : (
+      <Navigate to="/login" replace />
+    );
   }
   return <>{children}</>;
 }
