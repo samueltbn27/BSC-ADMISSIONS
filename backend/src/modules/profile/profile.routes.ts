@@ -52,4 +52,3 @@ profileRoutes.put(
     ok(res, { profileId: id });
   })
 );
-
