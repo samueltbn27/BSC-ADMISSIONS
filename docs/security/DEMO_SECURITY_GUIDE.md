@@ -1,5 +1,7 @@
 # Panduan demo keamanan lokal
 
+UI terbaru dan urutan klik: [Final Demo Guide](../design/FINAL_DEMO_GUIDE.md). Audit Log kini bernama **Jejak aktivitas**; dashboard siswa bernama **Ringkasan**. Screenshot keamanan lama dipertahankan sebagai evidence sebelum redesign. Untuk branch terintegrasi gunakan `feature/professional-ui-ux`; instruksi checkout security di bawah adalah jalur historis.
+
 Baca startup lengkap pada `UTS2_SECURITY_MASTER_GUIDE.md`. Gunakan data sintetis; jangan tampilkan file akun/realm, `.env`, private key, cookie, ID/access token atau query berisi password.
 
 ## Menjalankan

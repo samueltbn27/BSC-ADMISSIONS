@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "data": "synthetic",
+  "browser": "ego-browser",
+  "applicationId": "0e1214e4-c12c-4154-bcdd-ee5d252c49e3",
+  "checks": [
+    "register",
+    "local login",
+    "profile saved",
+    "PPLG selection persisted",
+    "3 required file uploads",
+    "submit confirmation",
+    "committee OIDC login",
+    "start review",
+    "3 document approvals",
+    "verified transition",
+    "OIDC logout with provider confirmation",
+    "student verified status"
+  ],
+  "result": "PASS"
+}

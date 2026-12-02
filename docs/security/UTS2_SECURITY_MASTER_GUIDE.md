@@ -2,6 +2,8 @@
 Tanggal implementasi/verifikasi: 2 Desember 2026. Presentasi: 3 Desember 2026.
 Prototype akademik; seluruh akun dan berkas uji sintetis.
 
+**Pembaruan pasca-merge dan UI:** PR #2 telah merged; main `81894a5` belum memuat security. Branch `feature/professional-ui-ux` mempertahankan kontribusi security dan memperbarui UI. Gunakan [panduan final](../design/FINAL_DEMO_GUIDE.md) dan [bukti terbaru](../design/VISUAL_QA_REPORT.md). Screenshot pada `evidence/` adalah bukti UI sebelum redesign, bukan tampilan terkini. Status Red/Blue dan video tetap pending.
+
 ## Entry point
 - [Sprint backlog dan traceability](SPRINT_BACKLOG.md)
 - [Threat model dan diagram](THREAT_MODEL.md), [STRIDE](STRIDE_MATRIX.md), [risk register](RISK_REGISTER.md)
@@ -44,7 +46,7 @@ Impor CA `.local/security/ca.pem` ke trust store browser untuk demo manual (guna
 Setup security menambah migration 004 pada database demo yang memiliki marker valid. File existing dienkripsi offline secara atomik; menjalankan setup ulang memverifikasi envelope dan tidak mereset database.
 Jangan hilangkan document.key selama ciphertext masih diperlukan. Menyalin key baru bukan prosedur rotasi.
 Untuk reset ulang: hentikan backend/provider; jalankan reset Demo V1 terlebih dahulu, lalu setup security. Bila reset akun, realm.json lama harus diarsipkan di lokasi privat, lalu dibuat ulang sebelum provider dimulai agar subject dan kredensial sinkron. Jangan menghapus database tim/produksi.
-Security mode mengganti konfigurasi backend lokal ke HTTPS 4443. Demo V1 tetap ada pada branch/PR #2; tidak ada merge ke main.
+Security mode mengganti konfigurasi backend lokal ke HTTPS 4443. Demo V1 sudah merged melalui PR #2; security belum masuk main pada verifikasi pasca-merge.
 
 ## Hasil dan batas klaim
 Empat elemen inti memiliki implementasi runtime dan test. Lihat evidence terperinci pada SECURITY_TEST_RESULTS.md.

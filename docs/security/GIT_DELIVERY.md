@@ -1,5 +1,7 @@
 # Git delivery status — 2 Desember 2026
 
+**Catatan historis sebelum merge PR #2.** Verifikasi terbaru: PR #2 merged ke main `81894a5`; security belum merged. Integrasi lokal untuk redesign berada di `feature/professional-ui-ux` (`d73a71f`). Lihat `../design/GIT_DELIVERY.md` untuk delivery terbaru; jangan membuat stacked PR security lama tanpa merekonsiliasi graph terbaru.
+
 - Repository existing `/Users/hoesnicodes/Developer/BSCAdmission`, origin `https://github.com/samueltbn27/BSC-ADMISSIONS.git`.
 - Baseline Demo V1 `4bd52aa`; main `233df9b`; PR #2 OPEN dan belum merged pada fetch/audit. Database PR #1 merged.
 - Branch security: `feature/uts2-security`, base `feature/demo-v1-uts`. Tidak ada perubahan main, force push atau penghapusan kontribusi tim.

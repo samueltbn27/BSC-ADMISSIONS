@@ -1,5 +1,7 @@
 # Panduan Demo V1 — BSC Admissions
 
+**Panduan UI/HTTPS terkini (2 Desember 2026): [Final demonstration](design/FINAL_DEMO_GUIDE.md)**. Checkout security/redesign berjalan di `https://localhost:4443` dengan Keycloak lokal. Gunakan panduan baru untuk label/klik dan startup tanpa reset; perintah HTTP di bawah mendokumentasikan Demo V1 sebelum integrasi keamanan. Tidak perlu menghapus database, akun, sertifikat atau key untuk memperbarui tampilan.
+
 Prototype akademik; gunakan data siswa dan dokumen sintetis. Implementasi/integrasi Demo V1 ini dilakukan **12 November 2026**, sesudah Sprint 1 tanggal 2–8 November. Jangan menggunakan video ini sebagai bukti penyelesaian implementasi pada Sprint 1. Dokumentasi Sprint 1 yang diwarisi tetap dipertahankan sebagai dokumen perencanaan.
 
 ## Menjalankan pada checkout lokal ini

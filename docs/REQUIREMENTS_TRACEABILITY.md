@@ -1,5 +1,24 @@
 # Requirements Traceability Matrix
 
+## Post-merge professional UI/UX — 2 December 2026
+
+Source: the user's post-merge/redesign brief. The earlier scope notes and matrices below are historical; the current brief is available and implemented. Security source/acceptance criteria remain in the security backlog. Current evidence: [visual/regression QA](design/VISUAL_QA_REPORT.md), [change log](design/REDESIGN_CHANGELOG.md), [Git delivery](design/GIT_DELIVERY.md).
+
+| ID | Requirement / affected files | Acceptance criteria and scenario | Implementation | Actual evidence |
+|---|---|---|---|---|
+| UI-01 | Preserve post-merge work; Git/migrations | Verify PRs/ancestry; retain migrations 001–004 and private local state | PASS | PR #1/#2 merged; main `81894a5`; security integrated locally in `d73a71f`, no migration rewrite |
+| UI-02 | Audit/direction; `docs/design/`, tokens/components | Actual baseline and three browser iterations; consistent institutional design | PASS | Before/iteration-1/iteration-2/after captures; audit, design system and change log |
+| UI-03 | Public pages/layout | Factual API periods/majors/requirements, clear CTAs and seven stages; modest test notice | PASS | 11 public routes in responsive sweep; actual home screenshots |
+| UI-04 | Auth/Keycloak; auth pages, theme, launcher | Native OIDC preserved; three roles can SSO/logout; theme keeps credentials/identities | PASS | `oidc-browser.json`, real committee login in business flow, Python 5/5 |
+| UI-05 | Student pages/DTOs | Profile, program, upload, submit and progress follow real backend data | PASS | `browser-flow.json`; new synthetic student verified; all five stages at four widths |
+| UI-06 | Committee pages/shared table/detail | Search/filter/page, inspect docs and perform authorized review | PASS | Real document approvals and verified transition; committee responsive captures |
+| UI-07 | Admin pages/audit | Actual data, actor/role/time/action/resource/result/correlation, independent pagination | PASS | Admin and audit screenshots; responsive/contrast records |
+| UI-08 | Accessibility/responsive; shell/primitives/forms | Four widths; labels/focus/Escape/errors/reduced motion; contrast samples | PARTIAL — targeted checks pass | 132 layout checks, 17 interaction checks, 541 text samples; full screen-reader/cross-browser WCAG audit not run |
+| UI-09 | Preserve security/contracts | Builds and regression pass against real isolated PostgreSQL and TLS | PASS for tested scope | 44 backend, 84 SQL, 5 Python, 9 HTTPS; scanner limits in QA report |
+| UI-10 | Evidence/delivery | Versioned screenshots/guides, structured commits, push and PR without auto-merge | PARTIAL | Local implementation/evidence complete; actual remote outcome in Git delivery, no reviewer approval claimed |
+
+The task does not declare an official deployment, full WCAG conformance, external Red/Blue execution or completed recording.
+
 ## UTS 2 security sprint — 2 December 2026
 
 Instruksi security sprint kini tersedia melalui brief tertulis pengguna. RTM-15 di bawah adalah status historis Demo V1; kebutuhan baru dipetakan pada [security sprint backlog/traceability](security/SPRINT_BACKLOG.md), dengan source, acceptance criteria, expected/actual, evidence dan status eksternal terpisah. Mulai dari [master guide](security/UTS2_SECURITY_MASTER_GUIDE.md). Berkas asli DOCX belum dilampirkan, sehingga tidak diklaim telah diperiksa.
