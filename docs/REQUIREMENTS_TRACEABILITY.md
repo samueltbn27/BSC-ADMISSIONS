@@ -25,4 +25,3 @@ The lecturer/team implementation brief in the continuation request is still a pl
 ## Evidence key
 
 `PASS` means the named evidence was actually run or inspected. `PARTIAL` means code/documentation exists but the acceptance path still needs a database/browser/infrastructure run. `BLOCKED` means the requirement cannot be derived safely from the placeholder brief.
-

@@ -40,4 +40,3 @@
 - Run browser E2E for registration → profile → application → upload → submit → committee verification.
 - Consider code-splitting the frontend bundle before production use.
 - Create a pull request for `feature/demo-v1-uts`; no PR currently exists for this branch.
-
