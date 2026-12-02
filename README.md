@@ -110,7 +110,7 @@ Untuk pengembangan dua server: `cd backend && npm run dev`, lalu `cd frontend &&
 
 K1: Argon2id m=65536 KiB/t=3/p=1, sesi acak server setelah login, logout/invalidation, rate limit. K2: middleware role + ownership pada fungsi SQL; role/status/password_changed_at diperiksa setiap request terlindungi. K3: Zod server, query bind parameters, rendering React escaped, error tanpa detail SQL/stack, pembatasan request dan upload. Header Helmet dan pemeriksaan origin membatasi permintaan lintas situs.
 
-**Instruksi terakhir pengguna: jangan menjalankan pengujian tambahan.** Build diperlukan untuk menjalankan aplikasi; kelulusan alur/browser final tidak diklaim. Lihat [hasil sebenarnya](docs/demo/IMPLEMENTATION_REPORT.md). Jika tim kemudian mengizinkan pengujian:
+Verifikasi lanjutan pada 2 Desember 2026 sudah dijalankan pada database disposable dan browser lokal. Ringkasannya ada di [laporan pengujian](docs/testing/TESTING-REPORT.md), [inventaris fitur](docs/FEATURE_INVENTORY.md), dan [matriks integrasi](docs/INTEGRATION_MATRIX.md). Hasil tersebut bukan sertifikasi produksi.
 
 ```sh
 npm --prefix backend test

@@ -52,11 +52,23 @@ Skill Refero Design dibaca. Tiga pencarian style ditolak layanan karena **NO_SUB
 | Sistem font lokal dan icon lucide existing | Kebutuhan offline, tanpa asset/CDN eksternal |
 | Menu mobile menutup saat navigasi; focus-visible | Craft Details navigation dan keyboard |
 
-Target desain: UI existing yang disempurnakan, mengikuti warna dan pola komponen existing. Visual/browser QA final tidak dijalankan sesuai instruksi pengguna terbaru.
+Target desain: UI existing yang disempurnakan, mengikuti warna dan pola komponen existing. Verifikasi browser lanjutan dilakukan pada 2 Desember 2026; screenshot aktual tersedia di `docs/testing/screenshots/`. Bukti ini adalah smoke/E2E manual terotomasi pada browser lokal, bukan browser CI.
 
-## Pengujian yang benar-benar sempat dijalankan
+## Pengujian yang benar-benar dijalankan
 
-Pengguna kemudian menginstruksikan **implementasi saja, jangan melakukan pengujian, lalu jalankan web**. Tidak ada pengujian tambahan setelah instruksi tersebut.
+Catatan historis di bawah tetap dipertahankan untuk membedakan baseline lama dari verifikasi lanjutan 2 Desember 2026.
+
+Verifikasi lanjutan:
+
+- `python3 -m unittest discover -s tests -p 'test_*.py' -v`: **3/3 PASS**.
+- `RUN_DB_TESTS=1 npm test`: **27/27 PASS**; dua test DB yang sebelumnya skipped berjalan.
+- `python3 scripts/demo.py setup`: **PASS** pada cluster PostgreSQL disposable.
+- `python3 scripts/demo.py test-db`: **PASS**, 76 assertion SQL dan rollback/checksum guards.
+- Backend dan frontend build: **PASS**; frontend hanya memberi warning bundle >500 kB dan annotation Zod.
+- HTTP/API vertical flow: **PASS** untuk register → login → profile → draft → upload → submit → committee verify; invalid upload 400, role/anonymous checks 403/401.
+- Browser smoke/E2E: **PASS (smoke)** untuk landing, dashboard siswa, status, dan dashboard panitia; empat screenshot tersimpan.
+
+Baseline historis sebelum verifikasi lanjutan:
 
 Sebelum instruksi itu:
 
@@ -67,9 +79,7 @@ Sebelum instruksi itu:
 - Bootstrap awal sempat gagal karena binary initdb menunjuk client libpq, lalu karena pemetaan role_id yang salah pada script baru. Pemilihan binary server diperbaiki dan field dipetakan ke role_code; setup/reset sesudahnya berhasil membuat data demo.
 - Install/audit setelah update dependency melaporkan **0 vulnerabilities** untuk backend dan frontend. Ini hanya hasil registry audit saat itu, bukan bukti keamanan seluruh aplikasi.
 
-Sesudah instruksi untuk tidak menguji: hanya build yang dibutuhkan untuk menjalankan aplikasi dan startup, bukan suite test, curl smoke test, atau UAT browser. Build frontend memberi warning ukuran bundle >500 kB dan annotation komentar Zod; tidak memblokir build.
-
-Belum diverifikasi lewat pengujian akhir: alur browser lengkap, validasi unggah baru lewat HTTP nyata, ownership lewat HTTP+DB final, penolakan duplikat HTTP, rate-limit final, responsive visual final, dan seluruh acceptance criteria. Tidak mengklaim semua acceptance criteria lulus.
+Verifikasi yang masih di luar cakupan: antivirus/CDR, rate/load test, responsive visual lintas perangkat, deployment TLS, backup/restore, pentest, dan browser CI yang dipelihara.
 
 ## Git dan file perubahan
 

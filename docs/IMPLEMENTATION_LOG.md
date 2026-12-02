@@ -33,10 +33,20 @@
 3. Treat inherited claims as historical until rerun; this is why several matrix rows are `PARTIAL` even though implementation code exists.
 4. Avoid schema changes because no new requirement requiring a schema change was supplied and the existing database contract is already integrated.
 
+## 2 December 2026 — verification completion
+
+- `python3 scripts/demo.py setup` berhasil membuat cluster PostgreSQL disposable pada port 55441, migration 001–003, seed referensi, akun, periode, aplikasi dan fixtures sintetis.
+- `python3 scripts/demo.py test-db` **PASS**: 76 assertion SQL, migration/seed berulang, rollback/reapply, checksum rejection dan rollback guard pada database scratch terisolasi.
+- `RUN_DB_TESTS=1 npm test` **PASS**: seluruh 27 test backend lulus; dua test yang sebelumnya skipped adalah integration test dan sekarang berjalan setelah demo database tersedia.
+- API vertical flow **PASS**: register/login, profil, aplikasi, tiga upload, invalid signature ditolak, submit, committee review, approve dokumen, verified, ownership dan anonymous denial.
+- Browser smoke/E2E **PASS (smoke)**: landing, dashboard siswa, status siswa, dashboard panitia; empat screenshot aktual ditambahkan di `docs/testing/screenshots/`.
+- Dashboard admin **PASS (smoke)**: admin mendapat ringkasan; anonymous mendapat 401.
+- Inventaris source dan matriks integrasi ditambahkan di `docs/FEATURE_INVENTORY.md` dan `docs/INTEGRATION_MATRIX.md`.
+
 ## Known issues and next actions
 
-- Supply the actual lecturer/team implementation brief, then reconcile RTM-15 and add specific stories/acceptance criteria.
-- Run `python3 scripts/demo.py setup` and `python3 scripts/demo.py test-db` on a machine with PostgreSQL 18 before claiming DB acceptance.
-- Run browser E2E for registration → profile → application → upload → submit → committee verification.
-- Consider code-splitting the frontend bundle before production use.
-- Create a pull request for `feature/demo-v1-uts`; no PR currently exists for this branch.
+- Supply the actual lecturer/team implementation brief, then reconcile RTM-15 and add specific stories/acceptance criteria. Prompt yang tersedia masih placeholder.
+- Browser evidence masih smoke/E2E manual terotomasi, bukan suite browser CI yang dipelihara.
+- Pertimbangkan code-splitting frontend; warning bundle >500 kB tidak menghalangi build demo.
+- Upload belum memiliki antivirus/CDR, kuota disk, dan cleanup orphan transaksional untuk produksi.
+- Buat pull request untuk `feature/demo-v1-uts`; branch belum digabung ke main.
