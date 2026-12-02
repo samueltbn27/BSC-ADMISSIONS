@@ -31,6 +31,14 @@ def run(args, **kwargs):
     subprocess.run(args, cwd=ROOT, check=True, **kwargs)
 
 
+def configure_login_theme():
+    """Update presentation only; retain imported identities and credentials."""
+    realm_path = LOCAL / 'realm.json'
+    realm = json.loads(realm_path.read_text())
+    realm.update(loginTheme='bsc', displayName='BSC Admissions')
+    private_write(realm_path, json.dumps(realm))
+
+
 def setup():
     marker = json.loads((ROOT / '.local/demo/demo.json').read_text())
     if marker != {'database': 'bsc_demo_v1', 'root': str(ROOT)}:
@@ -105,10 +113,12 @@ def main():
     if args.command == 'setup':
         setup()
     elif args.command == 'idp':
+        configure_login_theme()
         # Local development container, isolated ports and explicit mounts only; no Docker socket mount.
         run(['docker', 'run', '--rm', '--name', 'bsc-security-keycloak', '--user', '0:0', '--cap-drop=ALL',
              '--security-opt=no-new-privileges', '--memory=1g', '-p', '127.0.0.1:8443:8443',
              '-v', f'{LOCAL}/realm.json:/opt/keycloak/data/import/bsc-realm.json:ro',
+             '-v', f'{ROOT}/keycloak/themes/bsc:/opt/keycloak/themes/bsc:ro',
              '-v', f'{LOCAL}/localhost.pem:/tls/cert.pem:ro', '-v', f'{LOCAL}/localhost-key.pem:/tls/key.pem:ro',
              'quay.io/keycloak/keycloak:26.4.7', 'start-dev', '--import-realm', '--http-enabled=false',
              '--hostname=https://localhost:8443', '--https-certificate-file=/tls/cert.pem', '--https-certificate-key-file=/tls/key.pem'])

@@ -1,84 +1,92 @@
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { ArrowRight } from 'lucide-react';
 import { api } from '@/lib/api';
 import { STATUS_LABEL } from '@/lib/utils';
 import type { AdminDashboard } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
-import { ErrorState, PageHeader } from '@/components/shared/states';
-import { CardGridSkeleton } from '@/components/shared/skeletons';
-
+import { ErrorState, PageHeader, LoadingState } from '@/components/shared/states';
 export default function AdminDashboard() {
   const dashboard = useQuery({
     queryKey: ['dashboard', 'admin'],
     queryFn: () => api.get<AdminDashboard>('/dashboard/admin'),
   });
-
-  if (dashboard.isLoading) return <CardGridSkeleton cards={4} />;
+  if (dashboard.isLoading) return <LoadingState />;
   if (dashboard.isError) return <ErrorState onRetry={() => dashboard.refetch()} />;
-
   const d = dashboard.data!;
-
   return (
     <div>
-      <PageHeader title="Dashboard Admin" description="Ringkasan data PPDB." />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-xs text-slate-500">Total Pengguna</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">{d.totalUsers}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-xs text-slate-500">Total Pendaftar</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">{d.totalApplicants}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-xs text-slate-500">Periode Aktif</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">
-              {d.periods.filter((p) => p.is_active).length}
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-xs text-slate-500">Pengumuman</p>
-            <p className="mt-1 text-2xl font-bold text-slate-900">{d.announcementCount}</p>
-          </CardContent>
-        </Card>
+      <PageHeader
+        title="Ringkasan administrasi"
+        description="Kelola informasi penerimaan dan pantau aktivitas sistem."
+      />
+      <div className="metric-strip">
+        {[
+          ['Pengguna', d.totalUsers],
+          ['Pendaftar', d.totalApplicants],
+          ['Periode aktif', d.periods.filter((p) => p.is_active).length],
+          ['Pengumuman', d.announcementCount],
+        ].map(([label, n]) => (
+          <div key={label}>
+            <p className="text-sm text-slate-600">{label}</p>
+            <strong>{n}</strong>
+          </div>
+        ))}
       </div>
-
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
-        <Card>
-          <CardContent className="p-6">
-            <h3 className="mb-4 font-semibold text-slate-900">Pengguna per Role</h3>
-            <div className="space-y-3">
-              {Object.entries(d.roleCounts).map(([role, count]) => (
-                <div key={role} className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0">
-                  <span className="text-sm text-slate-700">
-                    {role === 'applicant' ? 'Calon Siswa' : role === 'committee' ? 'Panitia' : 'Admin'}
-                  </span>
-                  <span className="font-semibold text-slate-900">{count}</span>
+      <p className="mt-2 text-xs text-slate-600">
+        Ringkasan mencakup hingga 100 akun dan pendaftar terbaru.
+      </p>
+      <section className="my-7 grid gap-4 md:grid-cols-3">
+        {[
+          {
+            to: '/admin/periode',
+            title: 'Periode penerimaan',
+            text: 'Lihat jadwal dan ketersediaan periode.',
+          },
+          {
+            to: '/admin/petugas',
+            title: 'Petugas penerimaan',
+            text: 'Kelola akun panitia penerimaan.',
+          },
+          {
+            to: '/admin/audit-log',
+            title: 'Jejak aktivitas',
+            text: 'Telusuri aktivitas dan hasil akses.',
+          },
+        ].map((i) => (
+          <Link key={i.to} to={i.to} className="panel group p-6 hover:border-primary-600">
+            <ArrowRight className="mb-5 h-5 w-5 text-primary-700" />
+            <h2 className="text-base font-semibold group-hover:underline">{i.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{i.text}</p>
+          </Link>
+        ))}
+      </section>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {[
+          {
+            title: 'Pengguna menurut peran',
+            values: d.roleCounts,
+            labels: {
+              applicant: 'Calon siswa',
+              committee: 'Panitia',
+              admin: 'Administrator',
+            } as Record<string, string>,
+          },
+          { title: 'Pendaftaran menurut status', values: d.statusCounts, labels: STATUS_LABEL },
+        ].map((s) => (
+          <section key={s.title} className="panel p-6">
+            <h2 className="mb-5 text-lg font-semibold">{s.title}</h2>
+            <dl className="divide-y divide-slate-100">
+              {Object.entries(s.values).map(([k, n]) => (
+                <div key={k} className="flex justify-between gap-3 py-3 text-sm">
+                  <dt className="text-slate-600">
+                    {s.labels[k] ?? (k === 'belum_ada_aplikasi' ? 'Belum mendaftar' : k)}
+                  </dt>
+                  <dd className="font-semibold tabular-nums">{n}</dd>
                 </div>
               ))}
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-6">
-            <h3 className="mb-4 font-semibold text-slate-900">Pendaftar per Status</h3>
-            <div className="space-y-3">
-              {Object.entries(d.statusCounts).map(([status, count]) => (
-                <div key={status} className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0">
-                  <span className="text-sm text-slate-700">{STATUS_LABEL[status] ?? status}</span>
-                  <span className="font-semibold text-slate-900">{count}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+            </dl>
+          </section>
+        ))}
       </div>
     </div>
   );

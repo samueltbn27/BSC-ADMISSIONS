@@ -21,8 +21,8 @@ export default function Jadwal() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-slate-900">Jadwal PPDB</h1>
-        <p className="mt-2 text-slate-500">Jadwal resmi pendaftaran murid baru</p>
+        <h1 className="text-3xl font-semibold text-primary-950">Periode pendaftaran</h1>
+        <p className="mt-3 text-slate-600">Periode penerimaan yang tersedia di portal.</p>
       </div>
 
       {periods.length === 0 ? (
@@ -33,13 +33,25 @@ export default function Jadwal() {
             <Card key={period.id}>
               <CardContent className="flex flex-wrap items-center justify-between gap-4 p-6">
                 <div className="flex items-center gap-4">
-                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${period.is_active ? 'bg-primary-50' : 'bg-slate-100'}`}>
-                    <CalendarDays className={`h-6 w-6 ${period.is_active ? 'text-primary-800' : 'text-slate-400'}`} />
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl ${period.is_active ? 'bg-primary-50' : 'bg-slate-100'}`}
+                  >
+                    <CalendarDays
+                      className={`h-6 w-6 ${period.is_active ? 'text-primary-800' : 'text-slate-500'}`}
+                    />
                   </div>
                   <div>
                     <div className="flex items-center gap-3">
-                      <h2 className="font-semibold text-slate-900">{period.name}</h2>
-                      <Badge className={period.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}>
+                      <h2 className="font-semibold text-slate-900">
+                        Tahun ajaran {period.academic_year}
+                      </h2>
+                      <Badge
+                        className={
+                          period.is_active
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-slate-100 text-slate-600'
+                        }
+                      >
                         {period.is_active ? 'Aktif' : 'Nonaktif'}
                       </Badge>
                     </div>

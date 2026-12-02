@@ -1,73 +1,101 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Users } from 'lucide-react';
 import { api } from '@/lib/api';
-import { STATUS_LABEL } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 import type { StaffDashboard } from '@/types';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ErrorState, PageHeader } from '@/components/shared/states';
-import { CardGridSkeleton } from '@/components/shared/skeletons';
-
+import { buttonStyles } from '@/components/ui/button';
+import { ErrorState, PageHeader, LoadingState } from '@/components/shared/states';
+import { StatusBadge } from '@/components/shared/status-badge';
 export default function PanitiaDashboard() {
   const dashboard = useQuery({
     queryKey: ['dashboard', 'panitia'],
     queryFn: () => api.get<StaffDashboard>('/dashboard/panitia'),
   });
-
-  if (dashboard.isLoading) return <CardGridSkeleton cards={5} />;
+  if (dashboard.isLoading) return <LoadingState />;
   if (dashboard.isError) return <ErrorState onRetry={() => dashboard.refetch()} />;
-
   const { counts, total, recent } = dashboard.data!;
-
   return (
     <div>
-      <PageHeader title="Dashboard Panitia" description="Ringkasan antrean pendaftaran." />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {Object.entries(counts).map(([status, count]) => (
-          <Card key={status}>
-            <CardContent className="p-5">
-              <p className="text-xs text-slate-500">{STATUS_LABEL[status] ?? status}</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">{count}</p>
-            </CardContent>
-          </Card>
+      <PageHeader
+        title="Kelola pendaftaran"
+        description="Tinjau berkas dan tindak lanjuti pendaftaran yang masuk."
+        action={
+          <Link to="/panitia/verifikasi" className={buttonStyles()}>
+            Buka antrean verifikasi
+          </Link>
+        }
+      />
+      <div className="metric-strip">
+        {[
+          ['Pendaftar', total],
+          ['Menunggu pemeriksaan', (counts.submitted ?? 0) + (counts.under_review ?? 0)],
+          ['Perlu perbaikan', counts.correction_requested ?? 0],
+          ['Terverifikasi', counts.verified ?? 0],
+        ].map(([label, n]) => (
+          <div key={label}>
+            <p className="text-sm text-slate-600">{label}</p>
+            <strong>{n}</strong>
+          </div>
         ))}
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center gap-3">
-              <Users className="h-6 w-6 text-primary-700" />
-              <div>
-                <p className="text-xs text-slate-500">Total Pendaftar</p>
-                <p className="mt-1 text-2xl font-bold text-slate-900">{total}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
       </div>
-
-      <Card className="mt-6">
-        <CardContent className="p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-semibold text-slate-900">Pendaftar Terbaru</h3>
-            <Link to="/panitia/pendaftaran">
-              <Button variant="outline" size="sm">Lihat semua</Button>
-            </Link>
-          </div>
-          <div className="space-y-2">
-            {recent.map((a) => (
-              <div key={a.user_id} className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm">
-                <div>
-                  <p className="font-medium text-slate-900">{a.full_name}</p>
-                  <p className="text-xs text-slate-500">{a.registration_number ?? '-'}</p>
-                </div>
-                {a.status && <span className="text-xs text-slate-500">{STATUS_LABEL[a.status]}</span>}
-              </div>
-            ))}
-            {recent.length === 0 && <p className="text-sm text-slate-500">Belum ada pendaftar.</p>}
-          </div>
-        </CardContent>
-      </Card>
+      <p className="mt-2 text-xs text-slate-600">
+        Ringkasan mencakup hingga 100 pendaftar terbaru. Gunakan daftar untuk penelusuran lengkap.
+      </p>
+      <section className="panel mt-7">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+          <h2 className="text-lg font-semibold">Pendaftar terbaru</h2>
+          <Link to="/panitia/pendaftaran" className={buttonStyles('ghost', 'sm')}>
+            Lihat semua
+          </Link>
+        </div>
+        <div className="table-region" role="region" aria-label="Pendaftar terbaru" tabIndex={0}>
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr>
+                {['Nama pendaftar', 'Status', 'Dibuat', 'Aksi'].map((t) => (
+                  <th key={t} className="px-6 py-3 font-medium text-slate-600">
+                    {t}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {recent.map((a) => (
+                <tr key={a.user_id} className="border-t border-slate-100">
+                  <td className="px-6 py-4 font-medium">{a.full_name}</td>
+                  <td className="px-6 py-4">
+                    {a.status ? (
+                      <StatusBadge status={a.status} />
+                    ) : (
+                      <span className="text-slate-600">Belum mendaftar</span>
+                    )}
+                  </td>
+                  <td className="px-6 py-4 text-slate-600">{formatDate(a.created_at)}</td>
+                  <td className="px-6 py-4">
+                    {a.application_id ? (
+                      <Link
+                        to={'/panitia/pendaftaran/' + a.application_id}
+                        className={buttonStyles('outline', 'sm')}
+                      >
+                        Tinjau
+                      </Link>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {!recent.length && (
+                <tr>
+                  <td colSpan={4} className="p-8 text-center text-slate-600">
+                    Belum ada pendaftar.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

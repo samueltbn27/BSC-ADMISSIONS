@@ -64,28 +64,28 @@ export default function SiswaProfil() {
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-900 text-lg font-bold text-white">
                 {user?.email.charAt(0).toUpperCase()}
               </div>
-              <div>
-                <p className="font-semibold text-slate-900">{user?.email}</p>
+              <div className="min-w-0">
+                <p className="break-all font-semibold text-slate-900">{user?.email}</p>
                 <p className="text-sm text-slate-500">Calon Siswa</p>
               </div>
             </div>
             <div className="mt-6 grid gap-4 border-t border-slate-100 pt-6 sm:grid-cols-2">
               <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-slate-400" />
-                <div>
+                <Mail className="h-5 w-5 text-slate-500" />
+                <div className="min-w-0">
                   <p className="text-xs text-slate-500">Email</p>
-                  <p className="text-sm font-medium text-slate-800">{user?.email}</p>
+                  <p className="break-all text-sm font-medium text-slate-800">{user?.email}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <ShieldCheck className="h-5 w-5 text-slate-400" />
+                <ShieldCheck className="h-5 w-5 text-slate-500" />
                 <div>
                   <p className="text-xs text-slate-500">Role</p>
                   <p className="text-sm font-medium text-slate-800">Calon Siswa</p>
                 </div>
               </div>
             </div>
-            <p className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-400">
+            <p className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
               Email digunakan untuk masuk ke sistem. Jangan berikan kata sandi kepada siapa pun.
             </p>
           </CardContent>
@@ -105,20 +105,33 @@ export default function SiswaProfil() {
               <div>
                 <Label htmlFor="currentPassword">Kata Sandi Saat Ini</Label>
                 <Input id="currentPassword" type="password" {...register('currentPassword')} />
-                {errors.currentPassword && <p className="mt-1 text-xs text-red-600">{errors.currentPassword.message}</p>}
+                {errors.currentPassword && (
+                  <p className="mt-1 text-xs text-red-600">{errors.currentPassword.message}</p>
+                )}
               </div>
               <div>
                 <Label htmlFor="newPassword">Kata Sandi Baru</Label>
-                <Input id="newPassword" type="password" placeholder="Minimal 8 karakter" {...register('newPassword')} />
-                {errors.newPassword && <p className="mt-1 text-xs text-red-600">{errors.newPassword.message}</p>}
+                <Input
+                  id="newPassword"
+                  type="password"
+                  placeholder="Minimal 8 karakter"
+                  {...register('newPassword')}
+                />
+                {errors.newPassword && (
+                  <p className="mt-1 text-xs text-red-600">{errors.newPassword.message}</p>
+                )}
               </div>
               <div>
                 <Label htmlFor="confirmPassword">Konfirmasi Kata Sandi Baru</Label>
                 <Input id="confirmPassword" type="password" {...register('confirmPassword')} />
-                {errors.confirmPassword && <p className="mt-1 text-xs text-red-600">{errors.confirmPassword.message}</p>}
+                {errors.confirmPassword && (
+                  <p className="mt-1 text-xs text-red-600">{errors.confirmPassword.message}</p>
+                )}
               </div>
               <div className="flex justify-end border-t border-slate-100 pt-4">
-                <Button type="submit" loading={changePassword.isPending}>Ganti Kata Sandi</Button>
+                <Button type="submit" loading={changePassword.isPending}>
+                  Ganti Kata Sandi
+                </Button>
               </div>
             </form>
           </CardContent>

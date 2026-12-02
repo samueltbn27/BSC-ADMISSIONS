@@ -1,5 +1,15 @@
 const BASE = '/api/v1';
 
+function redirectExpiredSession(status: number, path: string) {
+  if (
+    status === 401 &&
+    !path.startsWith('/auth/') &&
+    /^\/(siswa|panitia|admin)\//.test(window.location.pathname)
+  ) {
+    window.location.href = `/login?reason=expired&next=${encodeURIComponent(window.location.pathname)}`;
+  }
+}
+
 export class ApiClientError extends Error {
   constructor(
     public status: number,
@@ -25,10 +35,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (!res.ok) {
     const error = body?.error;
-    if (res.status === 401 && !path.startsWith('/auth/') && /^\/(siswa|panitia|admin)\//.test(window.location.pathname)) {
-      const current = window.location.pathname;
-      window.location.href = `/login?next=${encodeURIComponent(current)}`;
-    }
+    redirectExpiredSession(res.status, path);
     throw new ApiClientError(
       res.status,
       error?.code ?? 'ERROR',
@@ -42,7 +49,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, body?: unknown) =>
-    request<T>(path, { method: 'POST', body: body === undefined ? undefined : JSON.stringify(body) }),
+    request<T>(path, {
+      method: 'POST',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    }),
   patch: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: 'PATCH', body: JSON.stringify(body ?? {}) }),
   put: <T>(path: string, body?: unknown) =>
@@ -58,6 +68,7 @@ export const api = {
     const body = await res.json().catch(() => null);
     if (!res.ok) {
       const error = body?.error;
+      redirectExpiredSession(res.status, path);
       throw new ApiClientError(
         res.status,
         error?.code ?? 'ERROR',

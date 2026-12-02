@@ -60,7 +60,9 @@ export default function SiswaStatus() {
                           <Clock className="h-4 w-4 text-primary-700" />
                         )}
                       </div>
-                      {i < detail.history.length - 1 && <div className="w-px flex-1 bg-slate-200" />}
+                      {i < detail.history.length - 1 && (
+                        <div className="w-px flex-1 bg-slate-200" />
+                      )}
                     </div>
                     <div className="pb-6">
                       <p className="text-sm font-medium text-slate-800">
@@ -93,11 +95,13 @@ export default function SiswaStatus() {
                       <span className="text-sm font-medium text-slate-800">
                         {v.status === 'approved' ? 'Disetujui' : 'Perlu Perbaikan'}
                       </span>
-                      <span className="text-xs text-slate-500">{formatDate(v.verified_at, true)}</span>
+                      <span className="text-xs text-slate-500">
+                        {formatDate(v.verified_at, true)}
+                      </span>
                     </div>
                     {v.note && <p className="mt-1 text-sm text-slate-600">{v.note}</p>}
                     {v.document_id && (
-                      <p className="mt-1 text-xs text-slate-400">Terkait dokumen</p>
+                      <p className="mt-1 text-xs text-slate-500">Terkait dokumen</p>
                     )}
                   </div>
                 ))}
@@ -109,7 +113,9 @@ export default function SiswaStatus() {
 
       <div className="mt-6">
         <Link to={`/siswa/dokumen?app=${appId}`}>
-          <span className="text-sm font-medium text-primary-700 hover:underline">Kelola dokumen →</span>
+          <span className="text-sm font-medium text-primary-700 hover:underline">
+            Kelola dokumen →
+          </span>
         </Link>
       </div>
     </div>

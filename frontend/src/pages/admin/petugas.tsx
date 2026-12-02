@@ -1,3 +1,4 @@
+import { Modal } from '@/components/shared/modal';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -64,7 +65,7 @@ export default function AdminPetugas() {
 
       <Card>
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
+          <div className="table-region" role="region" aria-label="Tabel data" tabIndex={0}>
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
@@ -77,11 +78,22 @@ export default function AdminPetugas() {
               </thead>
               <tbody>
                 {users.data!.users.map((u) => (
-                  <tr key={u.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+                  <tr
+                    key={u.id}
+                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                  >
                     <td className="px-4 py-3 font-medium text-slate-900">{u.email}</td>
-                    <td className="px-4 py-3 text-slate-600">{u.role_code === 'committee' ? 'Panitia' : 'Admin'}</td>
+                    <td className="px-4 py-3 text-slate-600">
+                      {u.role_code === 'committee' ? 'Panitia' : 'Admin'}
+                    </td>
                     <td className="px-4 py-3">
-                      <Badge className={u.account_status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}>
+                      <Badge
+                        className={
+                          u.account_status === 'active'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-red-100 text-red-800'
+                        }
+                      >
                         {u.account_status}
                       </Badge>
                     </td>
@@ -109,9 +121,13 @@ export default function AdminPetugas() {
       </Card>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setOpen(false)} />
-          <Card className="relative w-full max-w-md">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Pengguna dan petugas"
+          className="max-w-lg max-h-[90dvh] overflow-y-auto p-0"
+        >
+          <div>
             <CardContent className="p-6">
               <h3 className="mb-4 text-base font-semibold text-slate-900">Petugas Baru</h3>
               <form
@@ -123,27 +139,48 @@ export default function AdminPetugas() {
               >
                 <div>
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" value={values.email} onChange={(e) => setValues({ ...values, email: e.target.value })} required />
+                  <Input
+                    id="email"
+                    type="email"
+                    value={values.email}
+                    onChange={(e) => setValues({ ...values, email: e.target.value })}
+                    required
+                  />
                 </div>
                 <div>
                   <Label htmlFor="password">Kata Sandi Awal</Label>
-                  <Input id="password" type="password" value={values.password} onChange={(e) => setValues({ ...values, password: e.target.value })} required minLength={8} />
+                  <Input
+                    id="password"
+                    type="password"
+                    value={values.password}
+                    onChange={(e) => setValues({ ...values, password: e.target.value })}
+                    required
+                    minLength={8}
+                  />
                 </div>
                 <div>
                   <Label htmlFor="role">Role</Label>
-                  <Select id="role" value={values.role} onChange={(e) => setValues({ ...values, role: e.target.value as any })}>
+                  <Select
+                    id="role"
+                    value={values.role}
+                    onChange={(e) => setValues({ ...values, role: e.target.value as any })}
+                  >
                     <option value="committee">Panitia</option>
                     <option value="admin">Admin</option>
                   </Select>
                 </div>
                 <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
-                  <Button type="button" variant="outline" onClick={() => setOpen(false)}>Batal</Button>
-                  <Button type="submit" loading={create.isPending}>Buat</Button>
+                  <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                    Batal
+                  </Button>
+                  <Button type="submit" loading={create.isPending}>
+                    Buat
+                  </Button>
                 </div>
               </form>
             </CardContent>
-          </Card>
-        </div>
+          </div>
+        </Modal>
       )}
     </div>
   );

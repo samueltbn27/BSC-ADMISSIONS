@@ -22,7 +22,12 @@ interface Props {
   statusOptions?: string[];
 }
 
-export function StaffApplicantsList({ apiPath, detailPath, defaultStatus, statusOptions = FILTERABLE }: Props) {
+export function StaffApplicantsList({
+  apiPath,
+  detailPath,
+  defaultStatus,
+  statusOptions = FILTERABLE,
+}: Props) {
   const navigate = useNavigate();
   const [q, setQ] = useState('');
   const [status, setStatus] = useState<string>(defaultStatus ?? '');
@@ -30,12 +35,17 @@ export function StaffApplicantsList({ apiPath, detailPath, defaultStatus, status
   const pageSize = 20;
 
   const list = useQuery({
-    queryKey: ['staff-applicants', q, status, page],
+    queryKey: ['staff-applicants', apiPath, q, status, page],
     queryFn: () => {
-      const params = new URLSearchParams({ limit: String(pageSize), offset: String((page - 1) * pageSize) });
+      const params = new URLSearchParams({
+        limit: String(pageSize),
+        offset: String((page - 1) * pageSize),
+      });
       if (q.trim()) params.set('q', q.trim());
       if (status) params.set('status', status);
-      return api.get<{ applicants: ApplicantRow[]; total: number }>(`${apiPath}?${params.toString()}`);
+      return api.get<{ applicants: ApplicantRow[]; total: number }>(
+        `${apiPath}?${params.toString()}`
+      );
     },
   });
 
@@ -67,7 +77,9 @@ export function StaffApplicantsList({ apiPath, detailPath, defaultStatus, status
         >
           <option value="">Semua status</option>
           {statusOptions.map((s) => (
-            <option key={s} value={s}>{STATUS_LABEL[s]}</option>
+            <option key={s} value={s}>
+              {STATUS_LABEL[s]}
+            </option>
           ))}
         </Select>
       </div>
@@ -83,7 +95,7 @@ export function StaffApplicantsList({ apiPath, detailPath, defaultStatus, status
       ) : (
         <Card>
           <CardContent className="p-0">
-            <div className="overflow-x-auto">
+            <div className="table-region" role="region" aria-label="Daftar pendaftar" tabIndex={0}>
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
@@ -97,10 +109,17 @@ export function StaffApplicantsList({ apiPath, detailPath, defaultStatus, status
                 </thead>
                 <tbody>
                   {list.data!.applicants.map((a) => (
-                    <tr key={a.user_id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50">
+                    <tr
+                      key={a.user_id}
+                      className="border-b border-slate-100 last:border-0 hover:bg-slate-50"
+                    >
                       <td className="px-4 py-3 font-medium text-slate-900">{a.full_name}</td>
-                      <td className="px-4 py-3 text-slate-600">{a.registration_number ?? '-'}</td>
-                      <td className="px-4 py-3">{a.status ? <StatusBadge status={a.status} /> : '-'}</td>
+                      <td className="max-w-[200px] break-all px-4 py-3 font-mono text-xs text-slate-600">
+                        {a.registration_number ?? 'Belum mendaftar'}
+                      </td>
+                      <td className="px-4 py-3">
+                        {a.status ? <StatusBadge status={a.status} /> : '-'}
+                      </td>
                       <td className="px-4 py-3 text-slate-600">{formatDate(a.created_at)}</td>
                       <td className="px-4 py-3 text-slate-600">{a.phone ?? '-'}</td>
                       <td className="px-4 py-3 text-right">
@@ -118,8 +137,14 @@ export function StaffApplicantsList({ apiPath, detailPath, defaultStatus, status
                 </tbody>
               </table>
             </div>
-            <div className="px-4 pb-4">
-              <Pagination page={page} pageSize={pageSize} total={list.data!.total} onPageChange={setPage} />
+            <div className="border-t border-slate-200 px-4 py-4">
+              <p className="mb-2 text-xs text-slate-600">{list.data!.total} pendaftar ditemukan</p>
+              <Pagination
+                page={page}
+                pageSize={pageSize}
+                total={list.data!.total}
+                onPageChange={setPage}
+              />
             </div>
           </CardContent>
         </Card>
