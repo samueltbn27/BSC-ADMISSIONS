@@ -9,3 +9,14 @@ __pycache__/
 *.backup
 *.log
 .DS_Store
+
+# Node.js
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Upload dokumen (privat, di luar direktori publik)
+storage/
+
+# Asset lokal Cursor (bukan bagian repository)
+.cursor/
