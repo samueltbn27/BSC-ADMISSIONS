@@ -36,7 +36,6 @@ profileRoutes.get(
     ok(res, { profile });
   })
 );
-
 profileRoutes.put(
   '/',
   asyncHandler(async (req: AuthedRequest, res) => {
