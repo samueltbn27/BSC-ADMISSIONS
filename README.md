@@ -141,3 +141,5 @@ Untuk sesi pentest berizin melalui Wi-Fi yang sama, jalankan `python3 scripts/bl
 Mode ini memakai cluster/akun/storage sintetis terpisah; monitoring hanya di `https://localhost:9445/blue-team`.
 Gunakan `status`, `logs`, `telegram-test`, dan `stop` melalui script yang sama.
 Lihat [panduan singkat dan checklist Blue Team](docs/BLUE_TEAM_GUIDE.md), termasuk trust CA perangkat mitra dan batas bukti pengujian.
+
+Wazuh SIEM lokal dapat disiapkan secara privat dengan `python3 scripts/blue_team.py wazuh-setup` lalu dijalankan dengan `wazuh-start`. Dashboard hanya tersedia di `https://localhost:9446`; lihat bagian Wazuh pada panduan Blue Team untuk status, log, Telegram dan shutdown.

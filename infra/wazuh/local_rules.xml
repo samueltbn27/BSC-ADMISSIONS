@@ -1,0 +1,32 @@
+<group name="bsc_admissions,blue_team,">
+  <rule id="100500" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="data.kind">authentication.failure</field>
+    <description>BSC authentication failure signal</description>
+    <group>authentication_failed,</group>
+  </rule>
+  <rule id="100501" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="data.kind">authorization.denied</field>
+    <description>BSC authorization denied signal</description>
+    <group>authorization_failed,</group>
+  </rule>
+  <rule id="100502" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="data.kind">validation.rejected</field>
+    <description>BSC input validation rejection</description>
+    <group>invalid_input,</group>
+  </rule>
+  <rule id="100503" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="data.kind">application.error</field>
+    <description>BSC application error</description>
+    <group>application_error,</group>
+  </rule>
+  <rule id="100504" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="data.kind">service.health</field>
+    <description>BSC service health signal</description>
+    <group>service_availability,</group>
+  </rule>
+</group>

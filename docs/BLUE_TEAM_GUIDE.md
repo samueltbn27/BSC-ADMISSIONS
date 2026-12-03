@@ -103,3 +103,20 @@ Saat layanan aktif, jalankan `python3 tests/blue_team_lan.py` untuk 45 pemeriksa
 - [ ] CA latihan dihapus dari trust perangkat mitra setelah bukti tidak lagi memerlukannya.
 
 Checklist ini persiapan, bukan klaim kegiatan kolaborasi sudah selesai.
+
+## Wazuh SIEM lokal (opsional, privat)
+
+Wazuh dijalankan sebagai single-node resmi pada Docker/OrbStack ARM64. Setup mengunduh tag `v4.14.11` ke `.local/blue-team/wazuh-docker` (di-ignore Git), membuat password acak lokal dengan mode 0600, membuat sertifikat internal, dan memasang custom decoder/rule serta integrasi Telegram. Dashboard hanya listen di `127.0.0.1:9446`; Indexer di `127.0.0.1:19200`; port agent/API juga loopback. Tidak ada port Wazuh yang dibuka ke Wi-Fi Red Team.
+
+```bash
+python3 scripts/blue_team.py wazuh-setup
+python3 scripts/blue_team.py wazuh-start
+python3 scripts/blue_team.py wazuh-status
+python3 scripts/blue_team.py wazuh-logs
+python3 scripts/blue_team.py wazuh-test
+python3 scripts/blue_team.py wazuh-stop
+```
+
+URL dashboard privat: `https://localhost:9446`. Kredensial admin hanya berada di `.local/blue-team/wazuh.env`; jangan menaruhnya di rekaman atau membagikannya ke mitra. Manager membaca `.local/blue-team/events.jsonl`, `keycloak-security.jsonl`, serta `pg-logs/postgres.log` sebagai sumber lokal read-only. Rule severity 10+ dapat memanggil `infra/wazuh/custom-telegram` dengan cooldown dan deduplikasi. Tidak ada active response, auto-block, atau counterattack.
+
+Jika image Wazuh belum tersedia, pull pertama dapat memakan waktu dan beberapa gigabyte. Stack Wazuh tidak perlu dijalankan saat demo aplikasi biasa; `blue_team.py start/status/stop` tetap mengendalikan LAN application/SSO/monitor secara terpisah. Status `wazuh-status` adalah bukti komponen SIEM, sedangkan pesan Telegram harus dicocokkan manual di chat operator.

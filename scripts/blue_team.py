@@ -254,6 +254,11 @@ def supervise():
                 # Drop original output (may contain username/IP). Forward only a fixed signal.
                 if re.search(r'type="?(LOGIN_ERROR|CODE_TO_TOKEN_ERROR)"?[, ]', line):
                     try:
+                        with (LOCAL / 'keycloak-security.jsonl').open('a', encoding='utf-8') as stream:
+                            stream.write(json.dumps({'kind': 'authentication.failure', 'source': 'keycloak'}, separators=(',', ':')) + '\n')
+                    except OSError:
+                        pass
+                    try:
                         private_request('/_blue/idp-event', {'kind': 'authentication.failure'})
                     except (OSError, ValueError):
                         pass
@@ -377,9 +382,16 @@ def logs():
         pass
 
 
+def wazuh(command):
+    script = ROOT / 'scripts/wazuh.py'
+    subprocess.run([sys.executable, str(script), command], cwd=ROOT, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['start', 'status', 'logs', 'stop', 'telegram-test', '_serve'])
+    parser.add_argument('command', choices=['start', 'status', 'logs', 'stop', 'telegram-test',
+                                            'wazuh-setup', 'wazuh-start', 'wazuh-status',
+                                            'wazuh-logs', 'wazuh-stop', 'wazuh-test', '_serve'])
     parser.add_argument('--host', help='IPv4 Wi-Fi RFC1918; otomatis en0/en1 bila kosong')
     args = parser.parse_args()
     LOCAL.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -392,6 +404,8 @@ def main():
         logs()
     elif args.command == 'telegram-test':
         print('Telegram test: ' + private_request('/_blue/telegram-test', {})['status'].upper())
+    elif args.command.startswith('wazuh-'):
+        wazuh(args.command.replace('wazuh-', '', 1))
     else:
         with (LOCAL / 'operator.lock').open('w') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
