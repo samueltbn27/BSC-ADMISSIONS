@@ -16,6 +16,8 @@ STACK = LOCAL / "wazuh-docker"
 COMPOSE = STACK / "single-node/docker-compose.yml"
 CERT_COMPOSE = STACK / "single-node/generate-indexer-certs.yml"
 CERT_DIR = STACK / "single-node/config/wazuh_indexer_ssl_certs"
+USERS = STACK / "single-node/config/wazuh_indexer/internal_users.yml"
+WAZUH_UI = STACK / "single-node/config/wazuh_dashboard/wazuh.yml"
 ENV = LOCAL / "wazuh.env"
 TELEGRAM = LOCAL / "telegram.env"
 TAG = "v4.14.11"
@@ -99,7 +101,54 @@ def setup():
             "  <localfile><log_format>syslog</log_format><location>/var/log/bsc/postgres/postgres.log</location></localfile>\n"
             "  <integration><name>custom-telegram</name><level>10</level><alert_format>json</alert_format></integration>\n</ossec_config>", 1)
         manager.write_text(text)
+    sync_internal_users()
     print("Wazuh disiapkan dari distribusi resmi; kredensial tersimpan privat di .local/blue-team/wazuh.env")
+
+
+def env_value(name):
+    for line in ENV.read_text().splitlines():
+        if line.startswith(name + "="):
+            return line.split("=", 1)[1]
+    raise RuntimeError(f"Konfigurasi {name} tidak tersedia")
+
+
+def password_hash(password):
+    result = subprocess.run(["docker", "run", "--rm", "wazuh/wazuh-indexer:4.14.11",
+                             "/usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh", "-p", password],
+                            check=True, text=True, capture_output=True)
+    return result.stdout.strip().splitlines()[-1]
+
+
+def sync_internal_users():
+    if not USERS.exists():
+        return
+    text = USERS.read_text()
+    text = re.sub(r'(?s)(^admin:\n\s+hash: )"[^"]+"',
+                  lambda match: match.group(1) + '"' + password_hash(env_value("WAZUH_INDEXER_PASSWORD")) + '"', text, count=1, flags=re.MULTILINE)
+    text = re.sub(r'(?s)(^kibanaserver:\n\s+hash: )"[^"]+"',
+                  lambda match: match.group(1) + '"' + password_hash(env_value("WAZUH_DASHBOARD_PASSWORD")) + '"', text, count=1, flags=re.MULTILINE)
+    USERS.write_text(text)
+    if WAZUH_UI.exists():
+        ui = WAZUH_UI.read_text()
+        ui = re.sub(r'(?m)^(\s+password:\s*)"?[^"]*"?$',
+                    lambda match: match.group(1) + '"' + env_value("WAZUH_API_PASSWORD") + '"', ui, count=1)
+        WAZUH_UI.write_text(ui)
+
+
+def apply_indexer_users():
+    command = ["docker", "compose", "--env-file", str(ENV), "-f", str(COMPOSE), "exec", "-T",
+               "-e", "OPENSEARCH_JAVA_HOME=/usr/share/wazuh-indexer/jdk", "wazuh.indexer",
+               "/usr/share/wazuh-indexer/plugins/opensearch-security/tools/securityadmin.sh",
+               "-cd", "/usr/share/wazuh-indexer/config/opensearch-security/", "-icl",
+               "-key", "/usr/share/wazuh-indexer/config/certs/admin-key.pem",
+               "-cert", "/usr/share/wazuh-indexer/config/certs/admin.pem",
+               "-cacert", "/usr/share/wazuh-indexer/config/certs/root-ca.pem", "-nhnv"]
+    for _ in range(12):
+        result = subprocess.run(command, cwd=STACK / "single-node", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if result.returncode == 0:
+            return
+        time.sleep(5)
+    raise RuntimeError("Wazuh internal users belum dapat disinkronkan")
 
 
 def ensure_certs():
@@ -146,6 +195,8 @@ def main():
     elif args.command == "start":
         setup()
         compose(["up", "-d"])
+        apply_indexer_users()
+        compose(["restart", "wazuh.manager", "wazuh.dashboard"])
     elif args.command == "status":
         result = compose(["ps"], check=False)
         print("Wazuh Dashboard privat: https://localhost:9446")

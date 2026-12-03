@@ -135,6 +135,10 @@ def configure(host):
         write_private(marker_file, json.dumps(marker))
     ensure_keycloak()
     tls(host)
+    if (LOCAL / 'keycloak-security.jsonl').exists() and (LOCAL / 'keycloak-security.jsonl').is_dir():
+        raise RuntimeError('keycloak-security.jsonl harus file, bukan direktori.')
+    if not (LOCAL / 'keycloak-security.jsonl').exists():
+        write_private(LOCAL / 'keycloak-security.jsonl', '')
     if not (LOCAL / 'document.key').exists():
         fd = os.open(LOCAL / 'document.key', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'wb') as stream:
