@@ -1,5 +1,7 @@
 # Delivery — professional UI/UX
 
+**Update final release 3 Desember 2026:** OAuth `workflow` sudah diverifikasi, push `feature/professional-ui-ux` berhasil dan [PR #3](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/3) dibuat lalu merged oleh akun `hoesnial` ke main `60053d8`. [Actions run 46880118082](https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082) PASS 3/3 job pada `999e261`. Paket presentasi dilanjutkan dari main melalui branch dokumentasi terpisah; lihat [release status](../presentation/RELEASE_STATUS.md). Catatan BLOCKED di bawah adalah riwayat sebelum scope diperbarui, bukan status terkini.
+
 Repository: `samueltbn27/BSC-ADMISSIONS`. Feature: `feature/professional-ui-ux`; intended base: `main`.
 
 - Fetched and verified main `81894a5`, PR #1/#2 merged. No security PR exists; security `727ebe7` is not an ancestor of main.

@@ -2,7 +2,7 @@
 Tanggal implementasi/verifikasi: 2 Desember 2026. Presentasi: 3 Desember 2026.
 Prototype akademik; seluruh akun dan berkas uji sintetis.
 
-**Pembaruan pasca-merge dan UI:** PR #2 telah merged; main `81894a5` belum memuat security. Branch `feature/professional-ui-ux` mempertahankan kontribusi security dan memperbarui UI. Gunakan [panduan final](../design/FINAL_DEMO_GUIDE.md) dan [bukti terbaru](../design/VISUAL_QA_REPORT.md). Screenshot pada `evidence/` adalah bukti UI sebelum redesign, bukan tampilan terkini. Status Red/Blue dan video tetap pending.
+**Pembaruan final release:** PR #3 sudah merged ke main `60053d8`, termasuk security dan UI. CI implementasi `999e261` PASS tiga job. Gunakan [paket presentasi](../presentation/README.md), [panduan empat elemen](../presentation/UTS2_FINAL_PRESENTATION_GUIDE.md) dan [release status](../presentation/RELEASE_STATUS.md). Screenshot pada `evidence/` adalah bukti UI sebelum redesign, bukan tampilan terkini. Status Red/Blue dan video tetap pending.
 
 ## Entry point
 - [Sprint backlog dan traceability](SPRINT_BACKLOG.md)
@@ -16,7 +16,7 @@ Prototype akademik; seluruh akun dan berkas uji sintetis.
 - [Git delivery dan blocker izin](GIT_DELIVERY.md), [deskripsi PR siap review](PULL_REQUEST.md)
 
 ## Kebutuhan resmi dan sumber
-Instruksi pengguna menyalin empat kebutuhan UTS IFB-401 (Asep Nana Hermana, ST., MT.): STRIDE; RBAC/ABAC; OAuth 2.0/OIDC; encryption/audit. Berkas asli `UTS MANPRO ke 2_20262027(1).docx` belum disertakan untuk inspeksi; dokumen ini memetakan instruksi tertulis yang tersedia. Tambahan Sub-CPMK-4/5 mencakup sprint/configuration management, secure coding, review, secrets/dependencies, pipeline, SAST/SCA/DAST dan risk/remediation.
+Soal lokal `UTS MANPRO ke 2_20262027.docx` kini telah dibaca dan satu halaman render diperiksa. Isi mengonfirmasi empat kebutuhan UTS IFB-401 (Asep Nana Hermana, ST., MT.): STRIDE; RBAC/ABAC; OAuth 2.0/OIDC; encryption/audit, serta Sub-CPMK-4/5. Nama persis dengan `(1)` belum ditemukan dan tidak diasumsikan identik. Hash, provenance, matriks tiap kebutuhan, kerja sama kedua peran dan video tersedia pada [matriks resmi yang diperiksa](../presentation/UTS_REQUIREMENTS_MATRIX.md).
 
 ## Arsitektur dan aktor
 Sebelum sprint: React → Express session → PostgreSQL functions, private plaintext files.
@@ -46,12 +46,12 @@ Impor CA `.local/security/ca.pem` ke trust store browser untuk demo manual (guna
 Setup security menambah migration 004 pada database demo yang memiliki marker valid. File existing dienkripsi offline secara atomik; menjalankan setup ulang memverifikasi envelope dan tidak mereset database.
 Jangan hilangkan document.key selama ciphertext masih diperlukan. Menyalin key baru bukan prosedur rotasi.
 Untuk reset ulang: hentikan backend/provider; jalankan reset Demo V1 terlebih dahulu, lalu setup security. Bila reset akun, realm.json lama harus diarsipkan di lokasi privat, lalu dibuat ulang sebelum provider dimulai agar subject dan kredensial sinkron. Jangan menghapus database tim/produksi.
-Security mode mengganti konfigurasi backend lokal ke HTTPS 4443. Demo V1 sudah merged melalui PR #2; security belum masuk main pada verifikasi pasca-merge.
+Security mode mengganti konfigurasi backend lokal ke HTTPS 4443. Demo V1 merged melalui PR #2; security dan redesign sudah merged melalui PR #3.
 
 ## Hasil dan batas klaim
 Empat elemen inti memiliki implementasi runtime dan test. Lihat evidence terperinci pada SECURITY_TEST_RESULTS.md.
-Pipeline GitHub Actions disiapkan; push awal ditolak karena scope workflow CLI belum tersedia. Remote workflow NOT RUN. Lihat GIT_DELIVERY.md; bukan hasil pengujian FAIL.
+Push awal pernah ditolak karena scope workflow; setelah otorisasi manual, push/PR berhasil dan workflow implementasi benar-benar PASS 3/3 job. Bukti run dan status tip dokumentasi terpisah tersedia pada release status; bukan sekadar YAML atau hasil lokal.
 Kegiatan antarkelompok dan rekaman video aktual: PENDING EXTERNAL EXECUTION.
 FileVault teramati aktif pada host; database field PII tidak dienkripsi per kolom. Database backup/remote disk belum diverifikasi.
 Keycloak memakai H2 disposable dan mode development, container lokal UID 0 dengan cap-drop/no-new-privileges, bukan konfigurasi produksi.
-Sesi masih in-memory, token OAuth tidak disimpan di localStorage/browser, audit belum disalin ke sistem independen, upload belum antivirus/CDR, bundle warning masih ada.
+Sesi masih in-memory, token OAuth tidak disimpan di localStorage/browser, audit belum disalin ke sistem independen, upload belum antivirus/CDR. Lazy routes mengatasi warning chunk >500 kB; annotation dependency masih tersisa.

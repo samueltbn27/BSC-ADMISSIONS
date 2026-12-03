@@ -1,5 +1,7 @@
 # Sprint backlog dan requirements traceability — UTS 2
 
+**Konteks historis saat sprint security dimulai.** Kini PR #2/#3 merged dan security/UI ada di main `60053d8`; delivery dilanjutkan pada paket dokumentasi. [Matriks soal yang telah diperiksa](../presentation/UTS_REQUIREMENTS_MATRIX.md) dan [release status](../presentation/RELEASE_STATUS.md) merupakan entry point terkini. Tabel berikut mempertahankan provenance sprint, bukan klaim remote masih blocked.
+
 Tanggal: 2 Desember 2026. Basis: Demo V1 `4bd52aa`, PR #2 belum merged.
 Sprint ini menambah kontrol keamanan pada React/Express/PostgreSQL, bukan mengganti stack menjadi Python.
 Prioritas P0 = wajib presentasi; P1 = assurance pendukung. Tidak ada estimasi atau persetujuan Scrum tim yang direkayasa.

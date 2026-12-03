@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-02",
+  "selection": [
+    {
+      "group": "01-landing",
+      "file": "screenshots/01-landing/public-home-1440.png",
+      "source": "docs/design/screenshots/after/public-home-1440.png",
+      "sha256": "61fb09e4a7fe4d6453fd34c8f33efafd64e6e291263dcac212ba729f7130abde",
+      "claim": "Landing desktop; informasi periode/jurusan/persyaratan dari API.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "02-keycloak-sso",
+      "file": "screenshots/02-keycloak-sso/keycloak-login-1440.png",
+      "source": "docs/design/screenshots/after/keycloak-login-1440.png",
+      "sha256": "4a88e91cc3e8b2352d9c84d7257efc89121646ec9b1cc476b056444925083c77",
+      "claim": "Form provider native bertema BSC, tanpa credential.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "03-portal-siswa",
+      "file": "screenshots/03-portal-siswa/siswa-dashboard-1440.png",
+      "source": "docs/design/screenshots/after/siswa-dashboard-1440.png",
+      "sha256": "a731366f77d0969f63ad3e5209f01db559d444fa64b6ff152a260c2c8b8c3b72",
+      "claim": "Pendaftaran sintetis verified dan lima tahap selesai.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "03-portal-siswa",
+      "file": "screenshots/03-portal-siswa/siswa-dokumen-1440.png",
+      "source": "docs/design/screenshots/after/siswa-dokumen-1440.png",
+      "sha256": "ed788d50d2e35332f57b4c46e4c3bc3e9b2478ccdafc03d2dbb51669d808d9e9",
+      "claim": "Jenis/keadaan dokumen aktual; tidak membuktikan ciphertext sendirian.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "04-portal-panitia",
+      "file": "screenshots/04-portal-panitia/panitia-dashboard-1440.png",
+      "source": "docs/design/screenshots/after/panitia-dashboard-1440.png",
+      "sha256": "e86a10de10d94e2448790d5d97247cc136dd25f86a07f75bef5fa59639892ebf",
+      "claim": "Workspace panitia dengan data backend aktual.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "04-portal-panitia",
+      "file": "screenshots/04-portal-panitia/panitia-detail-1440.png",
+      "source": "docs/design/screenshots/after/panitia-detail-1440.png",
+      "sha256": "0c64c7fcba17848f60616aa029f07548a0fcc8d22af4651921bbd5c095f43b59",
+      "claim": "Detail dan hasil pemeriksaan berkas sintetis.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "05-portal-administrator",
+      "file": "screenshots/05-portal-administrator/admin-dashboard-1440.png",
+      "source": "docs/design/screenshots/after/admin-dashboard-1440.png",
+      "sha256": "f02fd783a4a878875b5d1519c84fe96cfa9728708c734cfd0aaa55bd069f1592",
+      "claim": "Ringkasan administrator sesuai API, bukan statistik sekolah resmi.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "07-rbac",
+      "file": "screenshots/07-rbac/access-denied-390.png",
+      "source": "docs/design/screenshots/after/access-denied-390.png",
+      "sha256": "6dac1fead0ac04593791db8f910bd163a1872201e7e32653b070b56650c8665a",
+      "claim": "Halaman frontend untuk role salah; backend 403 dibuktikan test/API terpisah.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "08-abac",
+      "file": "screenshots/08-abac/siswa-detail-1440.png",
+      "source": "docs/design/screenshots/after/siswa-detail-1440.png",
+      "sha256": "3c2ea65cff34fae982b04844b6d893c7f739d3612ae3f7b7fefe034addc56caa",
+      "claim": "Detail lifecycle terkunci; enforcement backend dibuktikan integrasi.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "11-audit-trail",
+      "file": "screenshots/11-audit-trail/admin-audit-log-1440.png",
+      "source": "docs/design/screenshots/after/admin-audit-log-1440.png",
+      "sha256": "9681211a1ac6ccbdc931f6a9c267428730a04d523b6bc15d26f42b7d82ebb831",
+      "claim": "Event aktual dengan role/actor/action/result/correlation.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "13-responsive",
+      "file": "screenshots/13-responsive/public-home-390.png",
+      "source": "docs/design/screenshots/after/public-home-390.png",
+      "sha256": "9bc0b68ec65a6dea2b05654ac75aba958e140e4d1f2c073b344b366df72840f0",
+      "claim": "Landing mobile 390 px.",
+      "kind": "actual browser screenshot; synthetic data"
+    },
+    {
+      "group": "13-responsive",
+      "file": "screenshots/13-responsive/siswa-dashboard-768.png",
+      "source": "docs/design/screenshots/after/siswa-dashboard-768.png",
+      "sha256": "b860aa0f8cff0201ff0e5479bfe8b399ff0f0463f9b405d0237798a20c46d079",
+      "claim": "Portal siswa tablet 768 px; state sama pada sweep responsive.",
+      "kind": "actual browser screenshot; synthetic data"
+    }
+  ],
+  "copiedWithoutEditing": true,
+  "fromExistingScreenshots": 129,
+  "selectedFromExisting": 12,
+  "releaseCapture": {
+    "file": "screenshots/12-security-testing/github-actions-999e261.png",
+    "sourceUrl": "https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082",
+    "headSha": "999e26107343cde6c15b101e66433a51e48dc6c7",
+    "sha256": "23c88b4835bee70da8ec77c81b0131cc3203f3c87a67e49361a137ebadf7d167",
+    "kind": "actual browser screenshot; GitHub Actions run summary",
+    "claim": "3/3 jobs success on the stated SHA; not a claim about subsequent commits"
+  }
+}

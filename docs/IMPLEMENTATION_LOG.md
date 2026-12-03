@@ -1,5 +1,14 @@
 # Implementation Log
 
+## 3 December 2026 — final release and presentation handoff
+
+- Verifikasi OAuth scope `workflow` berhasil; push `feature/professional-ui-ux` di `999e261` berhasil dan PR #3 dibuat memakai deskripsi security/UI yang tersedia. Tiga job run `46880118082` benar-benar SUCCESS; full DB job 44/44 backend + 84 SQL, Python 5, builds/scanners/SCA/secrets.
+- Saat paket presentasi disusun, akun `hoesnial` melakukan merge PR #3. Fetch memverifikasi main `60053d8` bertree sama dengan feature teruji; agent tidak melakukan merge. Perubahan dokumentasi belum committed dipertahankan saat beralih ke `codex/uts2-presentation-release` dari main.
+- Soal lokal dengan nama tanpa suffix `(1)` dibaca, teks/tabel diekstrak dan satu halaman render diperiksa. Filename/hash dan batas verifikasi dicatat pada matriks; tidak mengklaim varian `(1)` identik.
+- Paket `docs/presentation/`: panduan empat elemen step by step, seluruh aktor, empat diagram source, quickstart privat, matriks 24 kebutuhan, 12 dari 129 screenshot + satu capture Actions aktual, manifest hash, JSON HTTPS 9/9 serta CI metadata/log yang direduksi. Gambar diperiksa; tidak memasukkan akun/realm/key/cert privat atau dokumen soal ke Git.
+- Paket kolaborasi mempertahankan PENDING EXTERNAL EXECUTION untuk izin, dua sesi Blue/Red, temuan/retest mitra dan video. Tidak ada pengujian target kelompok lain. Tidak ada source aplikasi/migration/config private yang diubah atau baseline browser/redesign yang diulang.
+- Publication dan current-head CI paket dokumentasi dicatat pada release status/PR; bukti run implementasi tidak dipakai untuk mengarang hasil tip baru.
+
 ## 2 December 2026 — post-merge integration and product redesign
 
 - Fetched remote and verified PR #1/#2 merged, main `81894a5`. Security `727ebe7` was still absent from main; created `feature/professional-ui-ux` from main and safely integrated the existing security branch in `d73a71f`. No main merge, force push or private database/key/account reset.
