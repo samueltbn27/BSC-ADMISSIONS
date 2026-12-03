@@ -8,7 +8,7 @@ Finalisasi paket: **3 Desember 2026**. Implementasi/regresi, push awal dan CI pe
 - Scope OAuth `workflow` benar-benar diverifikasi sesudah otorisasi manual pemilik; push `feature/professional-ui-ux` pada `999e261` berhasil.
 - [PR #3](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/3) dibuat dengan deskripsi keseluruhan security/UI, lalu **MERGED oleh akun `hoesnial`**, bukan merge otomatis agent. Merge commit main: `60053d8f3068238f51fff6663087a52a39e550e8`. PR #1/#2 sebelumnya merged.
 - Fetch setelah merge membuktikan tree main sama dengan feature tip teruji. Migration security 004 dan redesign kini ada di main. Tidak ada force push atau penghapusan kontribusi tim.
-- Paket presentasi dilanjutkan dari main pada **`codex/uts2-presentation-release`** karena PR #3 sudah merged sebelum paket selesai. PR dokumentasi disiapkan terpisah; lihat [query PR branch](https://github.com/samueltbn27/BSC-ADMISSIONS/pulls?q=is%3Apr+head%3Acodex%2Futs2-presentation-release). Nomor/status tip baru diperbarui setelah publikasi; tidak diklaim sudah ada saat naskah ini disusun.
+- Paket presentasi dilanjutkan dari main pada **`codex/uts2-presentation-release`** karena PR #3 sudah merged sebelum paket selesai. Commit paket **`26e096d`** berhasil dipush dan [PR #4](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/4) benar-benar dibuat ke main. PR ini dokumentasi/evidence saja dan tidak di-merge otomatis. Status tip berikutnya selalu diperiksa pada [live PR checks](https://github.com/samueltbn27/BSC-ADMISSIONS/pull/4/checks); jangan menganggap status run `999e261` sebagai hasil otomatis commit dokumentasi baru.
 
 ## CI dan hasil aktual
 
@@ -24,7 +24,7 @@ Finalisasi paket: **3 Desember 2026**. Implementasi/regresi, push awal dan CI pe
 
 Unit-only skipped adalah disengaja karena environment integrasi tidak diaktifkan pada job tersebut. Full job database benar-benar menjalankan ketiganya. Warning build annotation Zod dan warning actions/checkout@v4/setup-node@v4 tentang runtime Node20→24 tidak menggagalkan job; hardening/update action terpisah dari paket dokumentasi ini. Tidak ada kegagalan CI pada run tersebut yang perlu disamarkan atau dihindari dengan menghapus workflow.
 
-Metadata dan cuplikan log disimpan pada `evidence/ci-999e261*`; screenshot memperlihatkan run nyata, bukan terminal tiruan. CI tip PR dokumentasi dinilai terpisah dari run ini. Setelah tip berubah, periksa live checks melalui PR; jangan menggunakan status lama sebagai bukti otomatis tip baru.
+Metadata dan cuplikan log disimpan pada `evidence/ci-999e261*`; screenshot memperlihatkan run nyata, bukan terminal tiruan. CI tip PR dokumentasi dinilai terpisah dari run ini dan hasil final dilaporkan pada PR checks/handoff. Pemeriksaan paket sebelum commit: 60 relative links tersedia, 12 hash salinan sesuai sumber, 13 gambar unik, empat diagram dan sembilan HTTPS checks; staged Gitleaks nol leaks, kemudian history scan 43 commits nol leaks pada `26e096d`. Setelah tip berubah, periksa live checks melalui PR; jangan menggunakan status lama sebagai bukti otomatis tip baru.
 
 ## Status aplikasi dan batas kesiapan
 
