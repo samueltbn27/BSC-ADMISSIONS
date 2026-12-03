@@ -9,7 +9,8 @@ import {runtimePool,authPool} from '../src/db/pool.js';
 describe.skipIf(!process.env.RUN_SECURITY_TESTS)('Security vertical flow on marked synthetic demo database',()=>{
   it('all roles, ownership, lifecycle, encrypted upload/download, audit and logout',async()=>{
     expect(env.PGDATABASE).toBe('bsc_demo_v1');
-    const accounts=JSON.parse(await fs.readFile('../.local/demo/accounts.json','utf8'));
+    const fixtures=process.env.DEMO_LOCAL_DIR ?? '../.local/demo';
+    const accounts=JSON.parse(await fs.readFile(fixtures+'/accounts.json','utf8'));
     async function login(email:string,password:string){
       const res=await request(app).post('/api/v1/auth/login').send({email,password});
       expect(res.status).toBe(200);
@@ -34,9 +35,9 @@ describe.skipIf(!process.env.RUN_SECURITY_TESTS)('Security vertical flow on mark
     const otherCookie=await login(other.email,other.password);
     expect((await request(app).get('/api/v1/pendaftaran/'+id).set('Cookie',otherCookie)).status).toBe(403);
     expect((await request(app).post(`/api/v1/pendaftaran/${id}/submit`).set('Cookie',cookie)).status).toBe(400);
-    const pdf=await fs.readFile('../.local/demo/fixtures/dokumen-dummy.pdf');
+    const pdf=await fs.readFile(fixtures+'/fixtures/dokumen-dummy.pdf');
     for (const t of catalog.document_types.filter((t:any)=>t.is_required)) {
-      const photo=t.code==='photo'; const bytes=photo?await fs.readFile('../.local/demo/fixtures/foto-dummy.png'):pdf;
+      const photo=t.code==='photo'; const bytes=photo?await fs.readFile(fixtures+'/fixtures/foto-dummy.png'):pdf;
       const upload=await request(app).post('/api/v1/dokumen').set('Cookie',cookie).field('applicationId',id).field('documentTypeId',String(t.id)).attach('file',bytes,{filename:photo?'photo.png':'demo.pdf',contentType:photo?'image/png':'application/pdf'});
       expect(upload.status).toBe(201);
     }

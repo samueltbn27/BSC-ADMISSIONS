@@ -16,6 +16,7 @@ const Faq = lazy(() => import('@/pages/public/faq'));
 const Login = lazy(() => import('@/pages/auth/login'));
 const Register = lazy(() => import('@/pages/auth/register'));
 const NotFound = lazy(() => import('@/pages/not-found'));
+const BlueTeam = lazy(() => import('@/pages/blue-team'));
 
 const SiswaDashboard = lazy(() => import('@/pages/siswa/dashboard'));
 const SiswaBiodata = lazy(() => import('@/pages/siswa/biodata'));
@@ -49,6 +50,7 @@ export default function App() {
   return (
     <Suspense fallback={<LoadingState label="Menyiapkan halaman…" />}>
       <Routes>
+        <Route path="/blue-team" element={<BlueTeam />} />
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/profil-sekolah" element={<ProfilSekolah />} />

@@ -134,3 +134,10 @@ Prototype lokal satu proses, sesi di memori; restart mengakhiri sesi. Belum ada 
 [Urutan rekaman, troubleshooting dan cuplikan 60–120 detik](docs/DEMO_V1_GUIDE.md) · [Audit integrasi](docs/demo/IMPLEMENTATION_REPORT.md) · [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md) · [Implementation log](docs/IMPLEMENTATION_LOG.md) · [ERD](docs/database/ERD.md) · [Dictionary](docs/database/DATA_DICTIONARY.md) · [Kontrak API](docs/backend/API.md).
 
 Tim: Fadlan Rabbani (PM/Backend), Samuel Tambunan (BA/UI/UX), Hafizd Ammar Buana (Frontend), Rizki Fauzi (QA/DevSecOps), Muhamad Husni Al Muhjiri (Database/System Analyst), Taqqy Fazha Ghafarra (Documentation/UAT).
+
+## Mode Blue Team LAN
+
+Untuk sesi pentest berizin melalui Wi-Fi yang sama, jalankan `python3 scripts/blue_team.py start`.
+Mode ini memakai cluster/akun/storage sintetis terpisah; monitoring hanya di `https://localhost:9445/blue-team`.
+Gunakan `status`, `logs`, `telegram-test`, dan `stop` melalui script yang sama.
+Lihat [panduan singkat dan checklist Blue Team](docs/BLUE_TEAM_GUIDE.md), termasuk trust CA perangkat mitra dan batas bukti pengujian.
