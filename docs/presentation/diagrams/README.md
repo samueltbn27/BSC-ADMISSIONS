@@ -2,6 +2,17 @@
 
 Diagram teknis dari source, bukan screenshot runtime atau hasil test. DFD mengikuti auth/policy/SQL/private storage; detail per route dan keterbatasan ada di panduan utama.
 
+## Versi SVG untuk presentasi offline
+
+| Diagram | File lokal |
+|---|---|
+| DFD dan batas trust | [dfd.svg](dfd.svg) |
+| Role, owner dan lifecycle | [rbac-abac.svg](rbac-abac.svg) |
+| Authorization code, PKCE dan identitas | [oidc.svg](oidc.svg) |
+| File encryption, TLS dan audit | [encryption-audit.svg](encryption-audit.svg) |
+
+SVG memakai teks/vector lokal, tanpa JavaScript, font eksternal atau credential. Empat file dirender di browser dan diperiksa visual. Mermaid di bawah dipertahankan sebagai source diagram yang mudah diedit; SVG dapat dibuka langsung ketika renderer GitHub belum tersedia. Ini ilustrasi teknis berdasarkan source, bukan capture pengujian aplikasi.
+
 ## DFD dan trust boundary
 
 ```mermaid

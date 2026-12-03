@@ -4,6 +4,8 @@ Versi finalisasi 3 Desember 2026; implementasi/regresi yang dirujuk dijalankan 2
 
 Gunakan [quickstart](QUICKSTART.md) untuk startup dan akun privat, [indeks bukti](SCREENSHOT_INDEX.md) untuk gambar, serta [release status](RELEASE_STATUS.md) untuk SHA/PR/CI yang benar-benar diperiksa. Jangan menyamakan screenshot, diagram, unit test, run lokal, CI dan kegiatan mitra sebagai jenis bukti yang sama.
 
+Untuk layar presentasi tanpa renderer Mermaid online, buka versi SVG lokal: [DFD](diagrams/dfd.svg), [RBAC/ABAC](diagrams/rbac-abac.svg), [OAuth/OIDC](diagrams/oidc.svg), [Encryption/Audit](diagrams/encryption-audit.svg). Kontennya mengikuti mekanisme yang dijelaskan di bawah dan tidak berisi data rahasia.
+
 ## Pembukaan dan seluruh aktor
 
 Narasi: “BSC Admissions menghubungkan pendaftaran siswa sampai pemeriksaan panitia. Kami menerapkan empat elemen keamanan di sepanjang alur tersebut. Role dan pemilik data diperiksa backend dan database; tampilan membantu pengguna memahami tindakan yang boleh dilakukan.”

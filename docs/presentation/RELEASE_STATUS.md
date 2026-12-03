@@ -26,6 +26,8 @@ Unit-only skipped adalah disengaja karena environment integrasi tidak diaktifkan
 
 Metadata dan cuplikan log disimpan pada `evidence/ci-999e261*`; screenshot memperlihatkan run nyata, bukan terminal tiruan. CI tip PR dokumentasi dinilai terpisah dari run ini dan hasil final dilaporkan pada PR checks/handoff. Pemeriksaan paket sebelum commit: 60 relative links tersedia, 12 hash salinan sesuai sumber, 13 gambar unik, empat diagram dan sembilan HTTPS checks; staged Gitleaks nol leaks, kemudian history scan 43 commits nol leaks pada `26e096d`. Setelah tip berubah, periksa live checks melalui PR; jangan menggunakan status lama sebagai bukti otomatis tip baru.
 
+Run paket awal [47025739474](https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/47025739474) pada `26e096d` dan run handoff [47025833753](https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/47025833753) pada `2da7725` juga **SUCCESS 3/3 job**. Versi SVG offline ditambahkan setelah kedua run itu karena preview Mermaid GitHub masih loading saat diperiksa; semua SVG dirender lokal dan diperiksa. Tip setelah penambahan SVG harus tetap dinilai lewat checks PR #4, bukan diasumsikan lulus berdasarkan run sebelumnya.
+
 ## Status aplikasi dan batas kesiapan
 
 URL **https://localhost:4443**, provider `https://localhost:8443/realms/bsc`. Setelah jeda sesi layanan host sempat berhenti; Docker/OrbStack, cluster existing, Keycloak dan backend dinyalakan kembali tanpa setup/reset. Backend/provider kembali HTTP 200 dengan CA verified, dan sembilan HTTPS smoke checks diulang sesudah pemulihan. Database demo, realm/account IDs, sertifikat, document key dan konfigurasi privat existing dipertahankan. Tidak ada pengujian sistem mitra.

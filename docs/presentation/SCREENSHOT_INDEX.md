@@ -26,4 +26,6 @@ Gunakan satu gambar representatif per topik. Untuk halaman panjang, zoom/scroll 
 
 Gambar Actions terikat run [46880118082](https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082), bukan klaim bahwa semua commit berikutnya sudah lulus. [Release status](RELEASE_STATUS.md) dan PR checks membedakan baseline teruji dengan tip dokumentasi.
 
+Untuk kelompok 6/7/9/10, tersedia pula [empat SVG offline](diagrams/README.md#versi-svg-untuk-presentasi-offline). File tersebut adalah diagram source yang sudah dirender/diperiksa, bukan tambahan screenshot atau hasil scanner. Jumlah pilihan screenshot tetap 13.
+
 [Manifest gambar](evidence/screenshot-manifest.json) mengikat salinan existing ke sumbernya; screenshot Actions mempunyai URL/run/SHA tersendiri pada manifest. Konsep ImageGen, baseline lama, pengulangan viewport dan screenshot error yang tidak relevan tidak dimasukkan ke pilihan final.
