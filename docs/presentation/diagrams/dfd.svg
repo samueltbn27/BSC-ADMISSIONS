@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="930" viewBox="0 0 1400 930" role="img" aria-labelledby="title desc">
+<title id="title">DFD dan batas kepercayaan</title><desc id="desc">Dokumentasi source BSC Admissions; diagram bukan hasil pengujian runtime.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#315fa8"/></marker></defs>
+<rect width="1400" height="930" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#16324f"><text x="40" y="46" font-size="28" font-weight="700">DFD dan batas kepercayaan</text><text x="40" y="78" font-size="16" fill="#536477">Dokumentasi source BSC Admissions; diagram bukan hasil pengujian runtime.</text>
+<rect x="40" y="120" width="230" height="700" rx="10" fill="#f5f6f8" stroke="#dce2e8" stroke-dasharray="7 5"/>
+<text x="58" y="149" font-size="16" text-anchor="start" font-weight="700">Browser</text>
+<rect x="315" y="120" width="480" height="700" rx="10" fill="#f5f6f8" stroke="#dce2e8" stroke-dasharray="7 5"/>
+<text x="333" y="149" font-size="16" text-anchor="start" font-weight="700">Backend HTTPS 4443</text>
+<rect x="850" y="120" width="500" height="170" rx="10" fill="#f5f6f8" stroke="#dce2e8" stroke-dasharray="7 5"/>
+<text x="868" y="149" font-size="16" text-anchor="start" font-weight="700">Keycloak HTTPS 8443</text>
+<rect x="850" y="345" width="500" height="250" rx="10" fill="#f5f6f8" stroke="#dce2e8" stroke-dasharray="7 5"/>
+<text x="868" y="374" font-size="16" text-anchor="start" font-weight="700">PostgreSQL TLS 55441</text>
+<rect x="850" y="650" width="500" height="170" rx="10" fill="#f5f6f8" stroke="#dce2e8" stroke-dasharray="7 5"/>
+<text x="868" y="679" font-size="16" text-anchor="start" font-weight="700">Filesystem privat</text>
+<rect x="70" y="280" width="170" height="180" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="155.0" y="337.0" font-size="18" text-anchor="middle" font-weight="400">React UI</text>
+<text x="155.0" y="362.0" font-size="18" text-anchor="middle" font-weight="400">Pengunjung</text>
+<text x="155.0" y="387.0" font-size="18" text-anchor="middle" font-weight="400">Siswa</text>
+<text x="155.0" y="412.0" font-size="18" text-anchor="middle" font-weight="400">Panitia / admin</text>
+<rect x="350" y="175" width="410" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="555.0" y="221.0" font-size="18" text-anchor="middle" font-weight="400">Session dan callback OIDC</text>
+<rect x="350" y="305" width="410" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="555.0" y="351.0" font-size="18" text-anchor="middle" font-weight="400">Role / resource policy / Zod</text>
+<rect x="350" y="440" width="410" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="555.0" y="486.0" font-size="18" text-anchor="middle" font-weight="400">API workflow dan SQL calls</text>
+<rect x="350" y="575" width="410" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="555.0" y="621.0" font-size="18" text-anchor="middle" font-weight="400">AES-GCM storage</text>
+<rect x="350" y="710" width="410" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="555.0" y="756.0" font-size="18" text-anchor="middle" font-weight="400">Security event writer</text>
+<rect x="880" y="175" width="440" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="1100.0" y="221.0" font-size="18" text-anchor="middle" font-weight="400">Provider dan identitas demo</text>
+<rect x="880" y="405" width="440" height="70" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="1100.0" y="446.0" font-size="18" text-anchor="middle" font-weight="400">Auth / runtime functions</text>
+<rect x="880" y="505" width="440" height="60" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="1100.0" y="541.0" font-size="18" text-anchor="middle" font-weight="400">Data / histori / audit</text>
+<rect x="880" y="705" width="210" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="985.0" y="751.0" font-size="18" text-anchor="middle" font-weight="400">Ciphertext files</text>
+<rect x="1110" y="705" width="210" height="80" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="1215.0" y="751.0" font-size="18" text-anchor="middle" font-weight="400">Private key files</text>
+<polyline points="240,360 290,360 290,215 350,215" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="294" y="195" font-size="14" text-anchor="middle" font-weight="400">HTTPS + cookie</text>
+<polyline points="555,255 555,305" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="555,385 555,440" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="555,520 555,575" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="760,215 880,215" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="820" y="199" font-size="14" text-anchor="middle" font-weight="400">OIDC</text>
+<polyline points="760,475 815,475 815,440 880,440" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="816" y="421" font-size="14" text-anchor="middle" font-weight="400">TLS</text>
+<polyline points="1100,475 1100,505" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="760,615 810,615 810,745 880,745" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="805" y="690" font-size="14" text-anchor="middle" font-weight="400">file IO</text>
+<polyline points="1215,705 1215,625 855,625 855,640 760,640" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1040" y="614" font-size="14" text-anchor="middle" font-weight="400">key read</text>
+<polyline points="730,520 775,520 775,750 760,750" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="760,750 835,750 835,440 880,440" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="832" y="604" font-size="14" text-anchor="middle" font-weight="400">record event</text>
+<text x="40" y="906" font-size="14" text-anchor="start" font-weight="400">Actor berasal dari sesi; owner/status dari SQL. DBA/host berprivilege tetap merupakan trust boundary.</text>
+</g></svg>

@@ -23,7 +23,7 @@ Scope review: perubahan terhadap `4bd52aa` pada branch security. Review ini dila
 - [x] Regresi DB/API, crypto/protocol tests, builds dan local scan dijalankan.
 - [x] Screenshot diperiksa; credentials tidak direkam.
 - [ ] Review independen dan persetujuan anggota tim.
-- [ ] Workflow remote lulus sebelum integrasi (lihat PR actual runs).
+- [x] Workflow implementasi remote PASS 3/3 job pada `999e261`, run `46880118082`; PR #3 kemudian merged oleh pemilik. CI paket dokumentasi diperiksa terpisah pada PR terbaru.
 - [ ] KMS, audit sink independen, backup restore, antivirus/CDR, load dan deployment security review.
 
 Pipeline `.github/workflows/security.yml`: TypeScript static checks, frontend tsc/build, unit/integration/SQL/Python, Semgrep empat custom rules, Bandit high gate, npm audit high gate dan Gitleaks history. DAST lokal terpisah karena CA/IdP tidak tersedia dalam CI. Local pipeline parity tidak menggantikan status workflow GitHub.

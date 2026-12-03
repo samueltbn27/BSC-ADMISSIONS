@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930" role="img" aria-labelledby="title desc">
+<title id="title">OAuth 2.0 dan OpenID Connect</title><desc id="desc">Keycloak membuktikan identitas; PostgreSQL menentukan role bisnis. Token tetap di backend.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#315fa8"/></marker></defs>
+<rect width="1500" height="930" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#16324f"><text x="40" y="46" font-size="28" font-weight="700">OAuth 2.0 dan OpenID Connect</text><text x="40" y="78" font-size="16" fill="#536477">Keycloak membuktikan identitas; PostgreSQL menentukan role bisnis. Token tetap di backend.</text>
+<rect x="25" y="115" width="210" height="60" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="130.0" y="151.0" font-size="18" text-anchor="middle" font-weight="400">Browser</text>
+<line x1="130" y1="175" x2="130" y2="840" stroke="#c7d3e1" stroke-dasharray="6 5"/>
+<rect x="415" y="115" width="210" height="60" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="520.0" y="151.0" font-size="18" text-anchor="middle" font-weight="400">Backend BSC</text>
+<line x1="520" y1="175" x2="520" y2="840" stroke="#c7d3e1" stroke-dasharray="6 5"/>
+<rect x="825" y="115" width="210" height="60" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="930.0" y="151.0" font-size="18" text-anchor="middle" font-weight="400">Keycloak</text>
+<line x1="930" y1="175" x2="930" y2="840" stroke="#c7d3e1" stroke-dasharray="6 5"/>
+<rect x="1215" y="115" width="210" height="60" rx="8" fill="#edf3fa" stroke="#315fa8"/>
+<text x="1320.0" y="151.0" font-size="18" text-anchor="middle" font-weight="400">PostgreSQL</text>
+<line x1="1320" y1="175" x2="1320" y2="840" stroke="#c7d3e1" stroke-dasharray="6 5"/>
+<polyline points="130,220 520,220" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="325.0" y="208" font-size="14" text-anchor="middle" font-weight="400">1. GET /auth/oidc/login</text>
+<polyline points="520,290 130,290" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="325.0" y="278" font-size="14" text-anchor="middle" font-weight="400">2. State / nonce / PKCE challenge redirect</text>
+<polyline points="130,350 930,350" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="530.0" y="338" font-size="14" text-anchor="middle" font-weight="400">3. Login pada provider</text>
+<polyline points="930,410 130,410" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="530.0" y="398" font-size="14" text-anchor="middle" font-weight="400">4. Authorization code + state</text>
+<polyline points="130,470 520,470" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="325.0" y="458" font-size="14" text-anchor="middle" font-weight="400">5. Callback terikat flow satu kali</text>
+<polyline points="520,530 930,530" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="725.0" y="518" font-size="14" text-anchor="middle" font-weight="400">6. Code + PKCE verifier</text>
+<polyline points="930,590 520,590" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="725.0" y="578" font-size="14" text-anchor="middle" font-weight="400">7. Token response (server-side)</text>
+<polyline points="520,650 1320,650" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="920.0" y="638" font-size="14" text-anchor="middle" font-weight="400">8. Claims/JWKS valid; resolve issuer + subject</text>
+<polyline points="1320,710 520,710" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="920.0" y="698" font-size="14" text-anchor="middle" font-weight="400">9. UUID akun aktif + role DB</text>
+<polyline points="520,790 130,790" fill="none" stroke="#315fa8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="325.0" y="778" font-size="14" text-anchor="middle" font-weight="400">10. Audit login; cookie sesi baru; dashboard</text>
+<text x="40" y="906" font-size="14" text-anchor="start" font-weight="400">Flow pending: TTL 5 menit, state/nonce/PKCE S256. Token role/email tidak dipakai untuk auto-link atau promosi.</text>
+</g></svg>

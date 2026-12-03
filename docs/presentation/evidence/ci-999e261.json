@@ -1,0 +1,26 @@
+{
+  "conclusion": "success",
+  "headSha": "999e26107343cde6c15b101e66433a51e48dc6c7",
+  "jobs": [
+    {
+      "name": "build-test-sca",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082/job/143456606730"
+    },
+    {
+      "name": "sast-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082/job/143456607130"
+    },
+    {
+      "name": "database",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082/job/143456607222"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082"
+}

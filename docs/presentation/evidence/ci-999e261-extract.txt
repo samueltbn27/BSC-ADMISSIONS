@@ -1,0 +1,18 @@
+Selected actual CI log lines; full run linked in ci-999e261.json. No fixture/config contents included.
+
+build-test-sca	Run npm --prefix backend ci && npm --prefix frontend ci	2026-12-02T12:20:42.9493986Z found 0 vulnerabilities
+build-test-sca	Run npm --prefix backend ci && npm --prefix frontend ci	2026-12-02T12:20:45.8129885Z found 0 vulnerabilities
+build-test-sca	Run npm --prefix backend run typecheck && npm --prefix backend test && npm --prefix backend run build && npm --prefix frontend run build	2026-12-02T12:20:51.7526956Z  Test Files  8 passed | 2 skipped (10)
+build-test-sca	Run npm --prefix backend run typecheck && npm --prefix backend test && npm --prefix backend run build && npm --prefix frontend run build	2026-12-02T12:20:51.7528739Z       Tests  41 passed | 3 skipped (44)
+build-test-sca	Run python -m unittest discover -s tests -p 'test_*.py' -v	2026-12-02T12:20:58.7733681Z Ran 5 tests in 0.002s
+build-test-sca	Run npm --prefix backend audit --audit-level=high && npm --prefix frontend audit --audit-level=high	2026-12-02T12:20:59.1110920Z found 0 vulnerabilities
+build-test-sca	Run npm --prefix backend audit --audit-level=high && npm --prefix frontend audit --audit-level=high	2026-12-02T12:20:59.5027958Z found 0 vulnerabilities
+sast-secrets	Run semgrep scan --config security/semgrep.yml --error backend/src frontend/src scripts	2026-12-02T12:20:56.9934491Z ✅ Scan completed successfully.
+sast-secrets	Run bandit -r scripts -lll	2026-12-02T12:20:57.7021925Z 		Low: 29
+sast-secrets	Run bandit -r scripts -lll	2026-12-02T12:20:57.7022166Z 		Medium: 14
+sast-secrets	Run bandit -r scripts -lll	2026-12-02T12:20:57.7022412Z 		High: 0
+sast-secrets	Scan git history for secrets	2026-12-02T12:21:01.4380472Z 12:21PM INF no leaks found
+database	Run python3 scripts/test_database.py	2026-12-02T12:21:01.1574719Z SQL integration assertions: 84 passed.
+database	Run npm --prefix backend ci	2026-12-02T12:21:05.6427958Z found 0 vulnerabilities
+database	Run PGDATABASE=bsc_demo_v1 RUN_DB_TESTS=1 RUN_SECURITY_TESTS=1 npm --prefix backend test	2026-12-02T12:21:16.4537714Z  Test Files  10 passed (10)
+database	Run PGDATABASE=bsc_demo_v1 RUN_DB_TESTS=1 RUN_SECURITY_TESTS=1 npm --prefix backend test	2026-12-02T12:21:16.4538619Z       Tests  44 passed (44)

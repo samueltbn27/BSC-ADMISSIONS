@@ -1,5 +1,7 @@
 # Laporan Pengujian — Full-Stack MVP
 
+Final release: [Actions run 46880118082](https://github.com/samueltbn27/BSC-ADMISSIONS/actions/runs/46880118082) pada `999e261` SUCCESS tiga job, termasuk 44 full backend/84 SQL/5 Python. [Paket presentasi](../presentation/README.md) menyimpan cuplikan bukti dan [status release](../presentation/RELEASE_STATUS.md) membedakan CI baseline, tip dokumentasi, HTTPS aktual dan kegiatan eksternal pending. Angka lokal/browser di bawah tetap memiliki provenance run sebelumnya; tidak diklaim otomatis dijalankan ulang.
+
 Hasil terkini setelah redesign 2 Desember 2026: [Visual & Regression QA](../design/VISUAL_QA_REPORT.md). Build frontend/backend, 44 backend tests tanpa skipped, 84 SQL assertions, **5** Python tests dan 9 HTTPS checks benar-benar dijalankan ulang. Bukti browser mencakup alur vertikal, SSO ketiga role, 132 pemeriksaan route/viewport, 17 pemeriksaan interaksi dan 541 sampel kontras. Cakupan/limit serta GitHub Actions dipisahkan dari hasil lokal. Bagian berikut merupakan riwayat, bukan hasil build terbaru.
 
 Hasil security sprint 2 Desember 2026 tersedia pada [Security Test Results](../security/SECURITY_TEST_RESULTS.md): 44 backend tests dengan DB/security aktif, 84 SQL assertions, 4 Python tests, TLS/encryption/OIDC/audit integration, browser role smoke dan scanner. Bagian historis di bawah dipertahankan untuk provenance; tidak menggantikan hasil terbaru atau menyatakan pentest eksternal selesai.

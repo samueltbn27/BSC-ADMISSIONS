@@ -1,0 +1,50 @@
+{
+  "scope": "local bounded DAST smoke only",
+  "tls_certificate_verified": true,
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/catalog",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/dashboard/siswa",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/dashboard/panitia",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/dashboard/admin",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/admin/security-events",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "path": "/api/v1/auth/oidc/callback",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "case": "foreign origin mutation",
+      "result": "PASS"
+    }
+  ]
+}

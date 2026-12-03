@@ -28,7 +28,7 @@ Integrated security includes STRIDE/risk documentation, Argon2id login, secure s
 - 17 targeted keyboard/validation/session/role/progress/Keycloak checks; 541 rendered-text contrast samples on seven views. This is targeted coverage, not full WCAG certification.
 - Custom Semgrep: zero findings; Bandit high severity: zero (29 low/14 medium remain triaged); dependency audits: zero reported vulnerabilities. Gitleaks: staged text, actual evidence files and 41-commit history show zero leaks. An extra base85 PNG-patch match was triaged as image encoding; details remain in the QA report.
 
-Publication status when this body was prepared: HTTPS push rejected for missing OAuth `workflow` scope. Remote Actions has not run. This file is a prepared PR body, not evidence that a PR already exists; refresh delivery/CI status after publishing.
+Release update: OAuth `workflow` scope was verified and publication succeeded at `999e261`. PR #3 was created from this description and then merged by `hoesnial` into main `60053d8`; the actual implementation CI passed all three jobs. The earlier permission rejection is historical. Presentation documentation continues on a separate branch after that merge; see `docs/presentation/RELEASE_STATUS.md` for provenance and current checks. This file preserves the full security/UI PR scope, not the scope of the later documentation-only PR.
 
 Detailed evidence: [visual QA report](docs/design/VISUAL_QA_REPORT.md), machine-readable browser records and structured screenshots in `docs/design/`. Earlier rapid sweeps hit unchanged rate limits; final sweeps were paced, without disabling security controls.
 

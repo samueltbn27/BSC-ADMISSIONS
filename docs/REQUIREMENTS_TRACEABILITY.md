@@ -1,5 +1,9 @@
 # Requirements Traceability Matrix
 
+## Final release — 3 December 2026
+
+Security/redesign sudah dipush dan merged melalui PR #3 ke main `60053d8`; workflow pada `999e261` PASS 3/3 job. Catatan remote BLOCKED pada matriks sebelumnya adalah riwayat sebelum scope `workflow` disetujui. [Matriks soal yang telah diperiksa](presentation/UTS_REQUIREMENTS_MATRIX.md) dan [release status](presentation/RELEASE_STATUS.md) menjadi status terkini; paket presentasi dikirim melalui branch dokumentasi terpisah dari main. Review independen, kegiatan mitra dan video tidak dinyatakan selesai tanpa bukti.
+
 ## Post-merge professional UI/UX — 2 December 2026
 
 Source: the user's post-merge/redesign brief. The earlier scope notes and matrices below are historical; the current brief is available and implemented. Security source/acceptance criteria remain in the security backlog. Current evidence: [visual/regression QA](design/VISUAL_QA_REPORT.md), [change log](design/REDESIGN_CHANGELOG.md), [Git delivery](design/GIT_DELIVERY.md).
