@@ -13,7 +13,10 @@ import { encodeDocument } from '../src/security/storage.js';
 if (process.env.DEMO_BOOTSTRAP !== '1' || env.PGDATABASE !== 'bsc_demo_v1') {
   throw new Error('Gunakan python3 scripts/demo.py setup/reset pada cluster demo khusus.');
 }
-const local = path.resolve('../.local/demo');
+const local = path.resolve(process.env.DEMO_LOCAL_DIR ?? '../.local/demo');
+if (![path.resolve('../.local/demo'), path.resolve('../.local/blue-team')].includes(local)) {
+  throw new Error('Unsupported synthetic-data directory');
+}
 const dba = new pg.Pool(); // PG* supplied only to this development process, never the server.
 
 try {

@@ -1,0 +1,185 @@
+{
+  "scope": "Own laptop only; no second-device/partner execution claim",
+  "results": [
+    {
+      "check": "LAN application HTTPS with CA verification",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO HTTPS discovery and exact LAN issuer",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO private path blocked: /admin/",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO private path blocked: /metrics",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO private path blocked: /health",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO private path blocked: /realms/master/",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO private path blocked: /realms/bsc-blue/account/",
+      "status": "PASS"
+    },
+    {
+      "check": "Monitoring path unavailable on LAN app: /_blue/snapshot",
+      "status": "PASS"
+    },
+    {
+      "check": "Monitoring path unavailable on LAN app: /blue-team",
+      "status": "PASS"
+    },
+    {
+      "check": "Private port 9445 not listening on Wi-Fi IP (same-host check)",
+      "status": "PASS"
+    },
+    {
+      "check": "Private port 55442 not listening on Wi-Fi IP (same-host check)",
+      "status": "PASS"
+    },
+    {
+      "check": "Private port 9544 not listening on Wi-Fi IP (same-host check)",
+      "status": "PASS"
+    },
+    {
+      "check": "Private port 9545 not listening on Wi-Fi IP (same-host check)",
+      "status": "PASS"
+    },
+    {
+      "check": "Private port 9546 not listening on Wi-Fi IP (same-host check)",
+      "status": "PASS"
+    },
+    {
+      "check": "Anonymous denied admin API",
+      "status": "PASS"
+    },
+    {
+      "check": "Invalid login returns 401",
+      "status": "PASS"
+    },
+    {
+      "check": "Valid local login: applicant",
+      "status": "PASS"
+    },
+    {
+      "check": "Valid local login: committee",
+      "status": "PASS"
+    },
+    {
+      "check": "Valid local login: admin",
+      "status": "PASS"
+    },
+    {
+      "check": "RBAC denies admin API: applicant",
+      "status": "PASS"
+    },
+    {
+      "check": "RBAC denies admin API: committee",
+      "status": "PASS"
+    },
+    {
+      "check": "Admin audit API authorized",
+      "status": "PASS"
+    },
+    {
+      "check": "Ownership denies access to another applicant application",
+      "status": "PASS"
+    },
+    {
+      "check": "CSRF foreign origin blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Server input validation preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "OIDC authorization uses LAN SSO, exact callback and S256 PKCE",
+      "status": "PASS"
+    },
+    {
+      "check": "OIDC callback without bound flow rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "Live event and persisted security audit share the response correlation ID",
+      "status": "PASS"
+    },
+    {
+      "check": "Actual metrics and database audit available",
+      "status": "PASS"
+    },
+    {
+      "check": "Private monitor rejects foreign Origin",
+      "status": "PASS"
+    },
+    {
+      "check": "Private command endpoint rejects missing internal credential",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO form uses exact LAN authority: applicant",
+      "status": "PASS"
+    },
+    {
+      "check": "Keycloak credentials accepted; exact backend callback: applicant",
+      "status": "PASS"
+    },
+    {
+      "check": "Backend validates code/JWKS and creates role session: applicant",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO logout invalidates backend session: applicant",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO form uses exact LAN authority: committee",
+      "status": "PASS"
+    },
+    {
+      "check": "Keycloak credentials accepted; exact backend callback: committee",
+      "status": "PASS"
+    },
+    {
+      "check": "Backend validates code/JWKS and creates role session: committee",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO logout invalidates backend session: committee",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO form uses exact LAN authority: admin",
+      "status": "PASS"
+    },
+    {
+      "check": "Keycloak credentials accepted; exact backend callback: admin",
+      "status": "PASS"
+    },
+    {
+      "check": "Backend validates code/JWKS and creates role session: admin",
+      "status": "PASS"
+    },
+    {
+      "check": "SSO logout invalidates backend session: admin",
+      "status": "PASS"
+    },
+    {
+      "check": "Invalid Keycloak credential rejected on login form",
+      "status": "PASS"
+    },
+    {
+      "check": "Keycloak failure is forwarded as a sanitized live signal",
+      "status": "PASS"
+    }
+  ]
+}

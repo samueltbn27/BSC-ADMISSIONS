@@ -59,11 +59,11 @@ oidcRoutes.get('/callback',asyncHandler(async (req,res)=>{
     const user=result.rows[0]?.identity as SessionUser|undefined;
     if (!user || !['applicant','committee','admin'].includes(user.role)) throw new Error('Unlinked identity');
     const session=sessionStore.create({...user,oidc:true});
-    await callFn('record_security_event',[user.id,'oidc.login','session',null,'success',crypto.randomUUID(),302]);
+    await callFn('record_security_event',[user.id,'oidc.login','session',null,'success',res.locals.requestId ?? crypto.randomUUID(),302]);
     res.cookie(env.SESSION_COOKIE_NAME,session.sid,{httpOnly:true,secure:true,sameSite:'lax',path:'/',maxAge:env.SESSION_TTL_HOURS*3600000});
     res.redirect(new URL('/dashboard',env.ALLOWED_ORIGIN).href);
   } catch {
-    await callFn('record_security_event',[null,'oidc.login','session',null,'failure',crypto.randomUUID(),401]);
+    await callFn('record_security_event',[null,'oidc.login','session',null,'failure',res.locals.requestId ?? crypto.randomUUID(),401]);
     throw new ApiError(401,'OIDC_FAILED','Login SSO gagal. Ulangi login atau hubungi admin untuk penautan akun.');
   }
 }));

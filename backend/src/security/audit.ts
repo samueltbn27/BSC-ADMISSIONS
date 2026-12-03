@@ -7,7 +7,7 @@ import { env } from '../config/env.js';
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 export function securityAudit(req: AuthedRequest, res: Response, next: NextFunction) {
-  const correlationId = crypto.randomUUID();
+  const correlationId = res.locals.requestId ?? crypto.randomUUID();
   res.setHeader('X-Request-Id',correlationId);
   const send = res.json.bind(res);
   res.json = ((body: unknown) => {

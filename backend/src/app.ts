@@ -18,10 +18,12 @@ import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
 import { publicRoutes } from './modules/public/public.routes.js';
 import { securityAudit } from './security/audit.js';
 import { oidcRoutes } from './modules/auth/oidc.routes.js';
+import { requestTelemetry } from './blue-team/telemetry.js';
 
 export const app = express();
 
 app.disable('x-powered-by');
+app.use(requestTelemetry);
 app.use(helmet({ contentSecurityPolicy: { directives: {
   'upgrade-insecure-requests': env.NODE_ENV === 'production' ? [] : null,
 } } }));
